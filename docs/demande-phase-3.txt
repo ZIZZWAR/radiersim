@@ -1,0 +1,289 @@
+# Phase 3 — Généralisation du moteur de calcul et parcours utilisateur
+
+L'architecture multipage et le design glassmorphism actuels me conviennent. Conserve-les.
+
+Je souhaite maintenant transformer l'application en un outil de calcul géotechnique généraliste, qui ne soit plus limité aux dimensions, au maillage et aux chargements de notre étude initiale.
+
+## 1. Parcours utilisateur logique
+
+Réorganiser l'application selon les étapes suivantes :
+
+1. Étude géotechnique.
+2. Géométrie et caractéristiques du radier.
+3. Configuration des chargements.
+4. Lancement du calcul analytique.
+5. Analyse des résultats.
+6. Génération de la note de calcul.
+
+Conserver le tableau de bord comme page d'accueil et la bibliothèque des sols comme ressource indépendante.
+
+Ajouter :
+- Un indicateur de progression.
+- Des boutons Précédent et Suivant.
+- Un état pour chaque étape : à compléter, complétée ou à vérifier.
+- Une validation des paramètres avant de passer au calcul.
+- Des liens permettant de corriger directement les données manquantes.
+
+Ne pas bloquer la navigation libre entre les pages, mais empêcher le lancement d'un calcul si les paramètres nécessaires sont invalides.
+
+## 2. Dimensions personnalisables du radier
+
+Supprimer la limitation actuelle à un radier de 15 × 20 m.
+
+Permettre à l'utilisateur de définir librement :
+- La longueur L, en mètres.
+- La largeur B, en mètres.
+- L'épaisseur d, en mètres.
+- Le module de Young du béton.
+- Le coefficient de Poisson du béton.
+
+Conserver les valeurs initiales comme exemple de démonstration uniquement.
+
+Calculer automatiquement :
+- La surface du radier.
+- Le périmètre.
+- Le volume de béton.
+- Le centre géométrique.
+- Les paramètres géométriques nécessaires au moteur analytique.
+
+Mettre à jour automatiquement le plan, les axes, les cotations et les limites de sélection des points.
+
+Aucune dimension ne doit rester fixée arbitrairement à 15 ou 20 m dans les fonctions de calcul.
+
+## 3. Maillage et disposition des charges
+
+Supprimer la limitation aux neuf points de chargement actuels.
+
+Permettre à l'utilisateur de définir :
+- Le nombre d'axes suivant X.
+- Le nombre d'axes suivant Y.
+- Les espacements entre les axes.
+- Les distances entre les axes extrêmes et les bords du radier.
+- Les coordonnées des points d'application des charges.
+
+Proposer deux configurations :
+- Maillage régulier automatique.
+- Maillage personnalisé avec espacements variables.
+
+Générer dynamiquement :
+- Les axes.
+- Les points de chargement.
+- Les surfaces tributaires.
+- Les coordonnées des cellules.
+- Les centroïdes des cellules.
+- Les interfaces entre cellules.
+
+Vérifier que la somme des surfaces tributaires est égale à la surface totale du radier, sans chevauchement ni zone non couverte.
+
+Les interfaces ne doivent plus être limitées aux douze interfaces du modèle initial.
+
+## 4. Généralisation des chargements
+
+Supprimer toute limitation arbitraire de la charge totale à 9 000 kN.
+
+L'utilisateur doit pouvoir saisir des charges totales de 10 000 kN, 25 000 kN, 50 000 kN ou davantage, selon son projet et le domaine de validité du modèle.
+
+Distinguer les deux modes principaux de saisie :
+
+### A. Saisie de la charge totale
+
+L'utilisateur définit la charge totale N en kN.
+
+Il choisit ensuite une méthode de répartition :
+- Uniformément répartie.
+- Symétrique.
+- Dissymétrique.
+- Excentrée.
+- Personnalisée par coefficients de répartition.
+
+Les coefficients de répartition doivent être normalisés pour garantir la conservation de la charge totale.
+
+### B. Saisie individuelle des charges
+
+L'utilisateur saisit directement la charge appliquée à chaque point.
+
+La charge totale est calculée automatiquement à partir de la somme des charges individuelles.
+
+Le tableau des charges doit s'adapter au nombre d'axes défini dans la page Géométrie.
+
+Permettre de copier, modifier ou réinitialiser facilement les valeurs.
+
+Conserver les modèles A, B et C comme exemples prédéfinis du cas initial, et permettre leur utilisation sur d'autres géométries uniquement lorsqu'une règle de répartition cohérente est définie.
+
+Ne jamais réutiliser silencieusement les anciennes charges ou les anciennes résultantes.
+
+## 5. Calcul automatique des grandeurs de chargement
+
+Pour chaque configuration, calculer :
+- La charge verticale totale N.
+- La pression moyenne.
+- Les pressions locales sur les surfaces tributaires.
+- Les moments résultants Mx et My.
+- Les excentricités ex et ey.
+- Les coordonnées du point d'application de la résultante.
+
+Vérifier la conservation des forces et identifier toute différence de moments résultant de l'approximation par surfaces tributaires.
+
+Permettre une représentation graphique des charges :
+- Flèches proportionnelles aux intensités.
+- Valeurs numériques.
+- Carte des pressions.
+- Position de la résultante.
+- Légende dynamique.
+
+Clarifier si le poids propre du radier est compris dans les charges saisies. Ne pas l'ajouter automatiquement sans indication explicite.
+
+## 6. Généralisation du moteur analytique
+
+Cette section est prioritaire.
+
+Analyser intégralement le moteur existant avant de modifier le code.
+
+Supprimer toutes les dépendances aux anciennes dimensions, au nombre fixe de cellules et aux coordonnées prédéfinies.
+
+Adapter les méthodes existantes :
+- Steinbrenner-Newmark pour les tassements souples.
+- Gazetas pour le comportement rigide.
+- Horikoshi & Randolph pour la rigidité relative.
+- Interpolation analytique entre les comportements souple et rigide.
+
+Recalculer systématiquement les grandeurs dépendant de la géométrie, des paramètres géotechniques et du chargement.
+
+Adapter notamment :
+- Les impédances statiques.
+- Les rotations.
+- Les moments.
+- Le coefficient de rigidité relative.
+- Le facteur d'atténuation.
+- La superposition des contributions de toutes les cellules.
+- Les tassements différentiels.
+- Les distorsions.
+- Les indicateurs et vérifications existants.
+
+Ne pas modifier les fondements scientifiques des méthodes sans justification documentée.
+
+Vérifier les conventions concernant la longueur, la largeur et les axes, y compris lorsque B est supérieur à L.
+
+Si une formulation présente des limites pour certaines géométries, certains chargements ou certaines rigidités, afficher un avertissement et ne pas présenter le résultat comme scientifiquement validé.
+
+Une charge importante ne doit pas être considérée comme acceptable uniquement parce que le moteur numérique peut effectuer le calcul.
+
+## 7. Adaptation des graphiques et résultats
+
+Le plan du radier doit être entièrement dynamique et respecter les proportions réelles de la géométrie.
+
+Adapter automatiquement :
+- Les échelles graphiques.
+- Les axes et cotations.
+- Les coordonnées.
+- Les courbes de tassement.
+- Les points de sélection.
+- Les lignes de coupe.
+- Les tableaux.
+- Les comparaisons d'épaisseurs.
+- Les exports.
+
+Afficher au minimum :
+- Le tassement maximal estimé.
+- Le tassement minimal estimé.
+- Le tassement différentiel.
+- La distorsion angulaire.
+- La position des valeurs extrêmes estimées.
+
+Indiquer la résolution d'échantillonnage utilisée pour déterminer les valeurs extrêmes.
+
+Conserver les fonctionnalités de zoom, plein écran et export PNG.
+
+## 8. Ergonomie et design
+
+Conserver intégralement la direction artistique actuelle :
+- Glassmorphism.
+- Ivoire et gris chaud.
+- Anthracite.
+- Accent terracotta.
+- Barre latérale.
+- Design moderne et minimaliste.
+
+Créer des interfaces simples et interactives pour définir la géométrie, les axes et les charges.
+
+Afficher un aperçu dynamique du radier pendant la configuration.
+
+Éviter les formulaires trop longs et privilégier les sections clairement organisées.
+
+## 9. Persistance des données
+
+Adapter le stockage local existant aux nouvelles données :
+- Dimensions.
+- Maillage.
+- Coordonnées.
+- Charges.
+- Matériaux.
+- Paramètres géotechniques.
+- Résultats.
+
+Prévoir une migration des anciennes données sauvegardées afin de ne pas perdre inutilement les projets existants.
+
+Invalider les anciens résultats lorsque les entrées changent.
+
+Préparer les structures de données pour une future base PostgreSQL ou Supabase.
+
+## 10. Tests obligatoires
+
+Tester au minimum les configurations suivantes :
+
+Cas 1 :
+- Radier de 15 × 20 m.
+- Maillage 3 × 3.
+- Charge totale de 9 000 kN.
+- Vérifier la compatibilité avec les résultats de référence actuels.
+
+Cas 2 :
+- Radier de 20 × 30 m.
+- Maillage 4 × 5.
+- Charge totale de 25 000 kN.
+
+Cas 3 :
+- Radier de 10 × 15 m.
+- Maillage 3 × 4.
+- Charge totale de 12 000 kN.
+
+Cas 4 :
+- Radier de 30 × 40 m.
+- Maillage 6 × 8.
+- Charge totale de 60 000 kN.
+
+Tester également :
+- Une géométrie carrée.
+- Un radier très allongé.
+- Des espacements non uniformes.
+- Un chargement uniforme.
+- Un chargement excentré.
+- Un chargement personnalisé.
+- La conservation des forces et des surfaces.
+- La cohérence dimensionnelle des résultats.
+- La linéarité des tassements avec les charges dans le domaine élastique.
+- La symétrie des résultats pour un cas symétrique.
+- Les limites souple et rigide.
+- La conservation des données après navigation et actualisation.
+
+Ces tests numériques doivent être distingués d'une validation scientifique professionnelle du modèle.
+
+## 11. Livrables
+
+Réaliser réellement toutes les modifications dans le dépôt GitHub existant radier-geotech.
+
+Mettre à jour :
+- Le moteur de calcul.
+- Les interfaces.
+- Les structures de données.
+- Les tests.
+- Le README.
+- La documentation scientifique.
+
+Fournir une capture d'écran de chaque page modifiée et un rapport des tests réalisés.
+
+Effectuer les commits et pousser les changements sur la branche main.
+
+Ne pas encore publier le site ni intégrer une base de données distante.
+
+Je souhaite valider cette troisième phase avant de poursuivre.

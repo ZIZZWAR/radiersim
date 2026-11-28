@@ -1,0 +1,38 @@
+{
+  "baseline": "345681e",
+  "method": "Comparaison navigateur des sorties textuelles, chemins SVG, douze interfaces, résultantes et synthèse (espaces normalisés) ; mêmes entrées et actions.",
+  "scenarios": [
+    {
+      "name": "Cas initial",
+      "equal": true
+    },
+    {
+      "name": "preset-B",
+      "equal": true
+    },
+    {
+      "name": "preset-C",
+      "equal": true
+    },
+    {
+      "name": "uniform",
+      "equal": true
+    },
+    {
+      "name": "custom",
+      "equal": true
+    },
+    {
+      "name": "Es = 24 MPa, épaisseur 0",
+      "equal": true
+    },
+    {
+      "name": "Es = 24 MPa, épaisseur 0.75",
+      "equal": true
+    },
+    {
+      "name": "Es = 24 MPa, épaisseur 999",
+      "equal": true
+    }
+  ]
+}

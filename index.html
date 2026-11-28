@@ -1,0 +1,1456 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f0eeec" />
+    <title>Radier Géotech</title>
+    <link rel="stylesheet" href="/src/styles.css?v=phase-3" />
+    <link rel="stylesheet" href="/src/dashboard-layout.css?v=phase-3" />
+    <link rel="stylesheet" href="/src/pages.css?v=phase-3" />
+    <script type="module" src="/src/app.js"></script>
+  </head>
+  <body data-design="glass-02" class="multipage">
+    <a class="skip-link" href="#pageContent">Aller au contenu</a>
+    <header class="app-header">
+      <button
+        type="button"
+        class="btn-secondary btn-icon"
+        id="toggleSidebar"
+        aria-label="Rétracter le menu"
+        aria-controls="mainSidebar"
+        aria-expanded="true"
+      >
+        ☰</button
+      ><a
+        class="brand"
+        href="/"
+        data-route
+        aria-label="Radier Géotech — accueil"
+        ><span class="brand-symbol"
+          ><svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+            <path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></svg></span
+        ><span
+          >radier<span class="brand-dot">.</span><small>GÉOTECH</small></span
+        ></a
+      >
+      <div class="header-breadcrumb">
+        Projet local <span>/</span
+        ><strong id="routeBreadcrumb">Tableau de bord</strong>
+      </div>
+      <div class="session-label" hidden>
+        <span class="status-dot"></span
+        ><span id="saveStatus" role="status">Chargement du projet…</span>
+      </div>
+      <button
+        id="btnQuickReset"
+        type="button"
+        class="btn-quick-reset"
+        title="Nouveau projet / réinitialiser les données"
+        aria-label="Nouveau projet"
+      >
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+      </button>
+    </header>
+    <button
+      id="sidebarBackdrop"
+      type="button"
+      hidden
+      aria-label="Fermer la navigation"
+    ></button>
+    <aside
+      id="mainSidebar"
+      class="navigation-rail"
+      aria-label="Navigation principale"
+    >
+      <nav>
+        <a
+          class="rail-link"
+          data-route
+          href="/"
+          title="Tableau de bord"
+          aria-label="Tableau de bord"
+          ><svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 10 12 3l9 7v10H3Z" />
+            <path d="M9 20v-7h6v7" /></svg
+          ><span>Tableau de bord</span></a
+        ><a
+          class="rail-link"
+          data-route
+          href="/soil"
+          title="Étude géotechnique"
+          aria-label="Étude géotechnique"
+          ><svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m3 7 9-4 9 4-9 4Zm0 5 9 4 9-4M3 17l9 4 9-4" /></svg
+          ><span>Étude géotechnique</span></a
+        ><a
+          class="rail-link"
+          data-route
+          href="/geometry"
+          title="Géométrie du radier"
+          aria-label="Géométrie du radier"
+          ><svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M3 9h18M9 3v18M15 3v18M3 15h18" /></svg
+          ><span>Géométrie du radier</span></a
+        ><a
+          class="rail-link"
+          data-route
+          href="/loads"
+          title="Chargements"
+          aria-label="Chargements"
+          ><svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v12m-4-4 4 4 4-4M4 21h16M6 18h12" /></svg
+          ><span>Chargements</span></a
+        ><a
+          href="/calculate"
+          data-route
+          class="rail-link"
+          title="Calcul analytique"
+          aria-label="Calcul analytique"
+          ><svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+          >
+            <rect x="5" y="3" width="14" height="18" rx="2" />
+            <path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2" /></svg
+          ><span>Calcul analytique</span></a
+        ><a
+          class="rail-link"
+          data-route
+          href="/results"
+          title="Calcul et résultats"
+          aria-label="Calcul et résultats"
+          ><svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 3v17h17M7 14l4-5 4 3 5-7" /></svg
+          ><span>Calcul et résultats</span></a
+        ><a
+          class="rail-link"
+          data-route
+          href="/materials"
+          title="Bibliothèque des sols"
+          aria-label="Bibliothèque des sols"
+          ><svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 4h6a2 2 0 0 1 2 2v15a3 3 0 0 0-3-2H4V4ZM20 4h-6a2 2 0 0 0-2 2v15a3 3 0 0 1 3-2h5V4Z"
+            /></svg
+          ><span>Bibliothèque des sols</span></a
+        ><a
+          class="rail-link"
+          data-route
+          href="/report"
+          title="Note de calcul"
+          aria-label="Note de calcul"
+          ><svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 3h10l4 4v14H5Z" />
+            <path d="M14 3v5h5M8 12h8M8 16h8" /></svg
+          ><span>Note de calcul</span></a
+        >
+      </nav>
+      <div class="sidebar-caption">
+        RADIER GÉOTECH<br />Phase 3 · stockage local
+      </div>
+    </aside>
+    <main id="workspace" class="dashboard">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">ESPACE D’ÉTUDE</p>
+          <h1 id="pageTitle" tabindex="-1">Tableau de bord</h1>
+          <p id="pageDescription" class="page-subtitle"></p>
+        </div>
+        <div class="page-actions">
+          <div class="action-buttons" hidden>
+            <button
+              class="btn-primary"
+              id="btnCalculate"
+              form="parameters"
+              type="submit"
+            >
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 4v16h16M7 14l4-5 4 3 5-7" />
+              </svg>
+              Calculer les tassements
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14m-5-5 5 5-5 5" />
+              </svg></button
+            ><button
+              class="btn-secondary btn-icon"
+              id="btnReset"
+              type="button"
+              title="Réinitialiser l’étude"
+              aria-label="Réinitialiser"
+            >
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <form id="parameters" novalidate hidden></form>
+      <div class="project-status-row" hidden>
+        <span id="calcStatusText" class="calculation-status" role="status"
+          >Chargement du catalogue…</span
+        ><span id="projectRevision"></span>
+      </div>
+      <div id="storageNotice" role="status" hidden class="notice"></div>
+      <div
+        id="critical-notice"
+        class="critical-notice"
+        role="status"
+        hidden
+      ></div>
+      <div id="errors" role="alert" hidden></div>
+      <nav
+        id="studyProgress"
+        class="glass-card study-progress"
+        aria-label="Progression de l’étude"
+        hidden
+      ></nav>
+      <div id="pageContent">
+        <section class="route-page" id="page-home" data-page="/" hidden>
+          <section class="metrics" aria-label="Synthèse de l’étude" hidden>
+            <article class="glass-card metric-card">
+              <div class="metric-label">
+                Charge verticale totale
+                <span class="metric-icon"
+                  ><svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.65"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 3v12m-4-4 4 4 4-4M4 21h16M6 18h12" /></svg
+                ></span>
+              </div>
+              <div class="metric-value" id="metric-load">—</div>
+              <div class="metric-foot">
+                Répartition sur les surfaces tributaires du maillage
+              </div>
+            </article>
+            <article class="glass-card metric-card">
+              <div class="metric-label">
+                Épaisseur du radier
+                <span class="metric-icon"
+                  ><svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.65"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="m3 9 9-5 9 5-9 5-9-5Zm0 0v6l9 5 9-5V9m-9 5v6"
+                    /></svg
+                ></span>
+              </div>
+              <div class="metric-value" id="metric-thickness">—</div>
+              <div class="metric-foot" id="metric-behavior">
+                Comportement intermédiaire
+              </div>
+            </article>
+            <article class="glass-card metric-card soil-metric">
+              <div class="metric-label">
+                Profil géotechnique
+                <span class="metric-icon"
+                  ><svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.65"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+                    <path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></svg
+                ></span>
+              </div>
+              <div class="metric-value metric-text" id="metric-soil">—</div>
+              <div class="metric-foot" id="metric-site">Classification RPS</div>
+            </article>
+            <article class="glass-card metric-card status-metric">
+              <div class="metric-label">
+                État de l’étude
+                <span class="metric-icon"
+                  ><svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.65"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m5 12 4 4L19 6" /></svg
+                ></span>
+              </div>
+              <div class="metric-value metric-text" id="metric-state">
+                Initialisation
+              </div>
+              <div class="metric-foot">
+                <span class="status-dot" id="metric-dot"></span
+                ><span id="metric-state-detail"
+                  >Préparation des paramètres</span
+                >
+              </div>
+            </article>
+          </section>
+          <section class="glass-card page-card project-intro">
+            <label for="projectName">Nom du projet</label
+            ><input type="text" id="projectName" maxlength="120" />
+          </section>
+          <div class="overview-grid" id="overviewSummary" hidden></div>
+          <div class="quick-links">
+            <a class="glass-card quick-link" href="/soil" data-route
+              ><svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m3 7 9-4 9 4-9 4Zm0 5 9 4 9-4M3 17l9 4 9-4" />
+              </svg>
+              <div>
+                <h3>Étude géotechnique</h3>
+                <p>Définir le profil du terrain</p>
+              </div>
+              <span aria-hidden="true">↗</span></a
+            ><a class="glass-card quick-link" href="/geometry" data-route
+              ><svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M9 3v18M15 3v18M3 15h18" />
+              </svg>
+              <div>
+                <h3>Géométrie du radier</h3>
+                <p>Définir dimensions et axes</p>
+              </div>
+              <span aria-hidden="true">↗</span></a
+            ><a class="glass-card quick-link" href="/loads" data-route
+              ><svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3v12m-4-4 4 4 4-4M4 21h16M6 18h12" />
+              </svg>
+              <div>
+                <h3>Chargements</h3>
+                <p>Configurer les charges</p>
+              </div>
+              <span aria-hidden="true">↗</span></a
+            ><a class="glass-card quick-link" href="/results" data-route
+              ><svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 3v17h17M7 14l4-5 4 3 5-7" />
+              </svg>
+              <div>
+                <h3>Calcul et résultats</h3>
+                <p>Explorer les visualisations</p>
+              </div>
+              <span aria-hidden="true">↗</span></a
+            ><a class="glass-card quick-link" href="/materials" data-route
+              ><svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 4h6a2 2 0 0 1 2 2v15a3 3 0 0 0-3-2H4V4ZM20 4h-6a2 2 0 0 0-2 2v15a3 3 0 0 1 3-2h5V4Z"
+                />
+              </svg>
+              <div>
+                <h3>Bibliothèque des sols</h3>
+                <p>Parcourir le catalogue sourcé</p>
+              </div>
+              <span aria-hidden="true">↗</span></a
+            ><a class="glass-card quick-link" href="/report" data-route
+              ><svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 3h10l4 4v14H5Z" />
+                <path d="M14 3v5h5M8 12h8M8 16h8" />
+              </svg>
+              <div>
+                <h3>Note de calcul</h3>
+                <p>Consulter et imprimer la note</p>
+              </div>
+              <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </section>
+        <section class="route-page" id="page-soil" data-page="/soil" hidden>
+          <div class="soil-page-grid">
+            <div class="glass-card page-card">
+              <section class="config-panel" id="config-0">
+                <div class="panel-heading">
+                  <span class="step-label">PARAMÈTRES / 01</span>
+                  <h2>Classification du site</h2>
+                  <p>Le contexte géotechnique de votre étude.</p>
+                </div>
+
+                <label for="siteClass">Classe de site selon le RPS</label
+                ><select id="siteClass"></select>
+                <div class="table-scroll rps-site-table-wrap">
+                  <table id="rpsSiteTable" class="rps-site-table">
+                    <thead>
+                      <tr>
+                        <th>Sites</th>
+                        <th>Nature</th>
+                        <th>Coefficient</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr data-rps-row="S1">
+                        <td><strong>S1</strong></td>
+                        <td>– Rocher toute profondeur<br />– Sols fermes épaisseur &lt; 30 m</td>
+                        <td>1</td>
+                      </tr>
+                      <tr data-rps-row="S2">
+                        <td><strong>S2</strong></td>
+                        <td>– Sols fermes épaisseur ≥ 30 m<br />– Sols meubles épaisseur &lt; 30 m</td>
+                        <td>1,2</td>
+                      </tr>
+                      <tr data-rps-row="S3">
+                        <td><strong>S3</strong></td>
+                        <td>– Sols meubles épaisseur ≥ 15 m<br />– Sols mous épaisseur &lt; 10 m</td>
+                        <td>1,4</td>
+                      </tr>
+                      <tr data-rps-row="S4">
+                        <td><strong>S4</strong></td>
+                        <td>– Sols mous épaisseur ≥ 10 m</td>
+                        <td>1,8</td>
+                      </tr>
+                      <tr data-rps-row="S5">
+                        <td><strong>S5</strong></td>
+                        <td>– Conditions spéciales</td>
+                        <td>*</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+            <div class="glass-card page-card">
+              <section class="config-panel" id="config-1">
+                <div class="panel-heading">
+                  <span class="step-label">PARAMÈTRES / 02</span>
+                  <h2>Propriétés du sol</h2>
+                </div>
+                <label for="soilType"
+                  >Nature du sol potentiellement compatible</label
+                ><select id="soilType"></select>
+                <details class="source-details">
+                  <summary>Conditions d’utilisation du catalogue</summary>
+                  <p id="soilConditions" class="section-intro"></p>
+                </details>
+                <div id="soilParameters" class="parameter-grid"></div>
+                <details class="complementary-fields" hidden>
+                  <summary>
+                    Caractérisation complémentaire <span>8 paramètres</span>
+                  </summary>
+                  <p class="small">
+                    Ces données caractérisent le terrain ; elles n’interviennent
+                    pas dans le moteur actuel.
+                  </p>
+                  <div
+                    id="complementaryParameters"
+                    class="parameter-grid"
+                  ></div>
+                </details>
+                <div hidden>
+                  <label for="reportReference"
+                    >Référence de votre rapport / origine des données
+                    saisies</label
+                  ><input
+                    id="reportReference"
+                    type="text"
+                    placeholder="Rapport, sondage, essai, date…"
+                    maxlength="300"
+                  />
+                </div>
+                <div id="parameterSources"></div>
+                <button type="button" class="btn-secondary" id="referenceCase">
+                  Restaurer les valeurs de démonstration
+                </button>
+              </section>
+            </div>
+          </div>
+          <p id="soilCompatibility" class="notice" hidden></p>
+        </section>
+        <section
+          id="page-geometry"
+          class="route-page"
+          data-page="/geometry"
+          hidden
+        >
+          <div class="geometry-layout">
+            <div class="glass-card page-card">
+              <p class="eyebrow">GÉOMÉTRIE & MAILLAGE</p>
+              <h2>Un radier à vos dimensions</h2>
+              <div id="geometryEditor">
+                <div class="parameter-grid">
+                  <label for="geo-B"
+                    >Largeur B (m)<input
+                      id="geo-B"
+                      type="number"
+                      value=""
+                      step="any" /></label
+                  ><label for="geo-L"
+                    >Longueur L (m)<input
+                      id="geo-L"
+                      type="number"
+                      value=""
+                      step="any" /></label
+                  ><label for="geo-cells-x"
+                    >Mailles suivant X<input
+                      id="geo-cells-x"
+                      type="number"
+                      value="3"
+                      step="1"
+                      min="1"
+                      max="16" /></label
+                  ><label for="geo-cells-y"
+                    >Mailles suivant Y<input
+                      id="geo-cells-y"
+                      type="number"
+                      value="3"
+                      step="1"
+                      min="1"
+                      max="16"
+                  /></label>
+                </div>
+                <dl id="geometrySummary" class="fixed-geometry" hidden></dl>
+                <div class="geometry-details-row">
+                  <details id="axesDetails">
+                  <summary>Disposition des axes</summary>
+                  <div class="parameter-grid">
+                    <label for="geo-nx"
+                      >Nombre d’axes X<input
+                        id="geo-nx"
+                        type="number"
+                        value=""
+                        step="any"
+                        min="1"
+                        max="16" /></label
+                    ><label for="geo-ny"
+                      >Nombre d’axes Y<input
+                        id="geo-ny"
+                        type="number"
+                        value=""
+                        step="any"
+                        min="1"
+                        max="16"
+                    /></label>
+                  </div>
+                  <label for="geo-mode">Génération des axes</label
+                  ><select id="geo-mode">
+                    <option value="regular">
+                      Maillage régulier automatique
+                    </option>
+                    <option value="custom">
+                      Axes personnalisés · coordonnées ou espacements
+                    </option>
+                  </select>
+                  <div class="parameter-grid">
+                    <label for="geo-marginX0"
+                      >Retrait gauche X₀ (m)<input
+                        id="geo-marginX0"
+                        type="number"
+                        value=""
+                        step="any" /></label
+                    ><label for="geo-marginX1"
+                      >Retrait droit (m)<input
+                        id="geo-marginX1"
+                        type="number"
+                        value=""
+                        step="any" /></label
+                    ><label for="geo-marginY0"
+                      >Retrait bas Y₀ (m)<input
+                        id="geo-marginY0"
+                        type="number"
+                        value=""
+                        step="any" /></label
+                    ><label for="geo-marginY1"
+                      >Retrait haut (m)<input
+                        id="geo-marginY1"
+                        type="number"
+                        value=""
+                        step="any"
+                    /></label>
+                  </div>
+                  <div id="customAxes">
+                    <p class="small">
+                      Coordonnées croissantes, du bas vers le haut pour Y.
+                      Séparer les valeurs par des points-virgules ; décimales
+                      avec un point. Modifier les espacements utilise le retrait
+                      gauche ou bas comme origine.
+                    </p>
+                    <label for="axisCoordsX"
+                      >Coordonnées X (m)<input
+                        id="axisCoordsX"
+                        type="text"
+                        value=""
+                        step="any" /></label
+                    ><label for="axisCoordsY"
+                      >Coordonnées Y (m)<input
+                        id="axisCoordsY"
+                        type="text"
+                        value=""
+                        step="any" /></label
+                    ><label for="axisGapsX"
+                      >Espacements X (m)<input
+                        id="axisGapsX"
+                        type="text"
+                        value=""
+                        step="any" /></label
+                    ><label for="axisGapsY"
+                      >Espacements Y (m)<input
+                        id="axisGapsY"
+                        type="text"
+                        value=""
+                        step="any"
+                    /></label>
+                  </div>
+                </details>
+                <details>
+                  <summary>Points d’application · coordonnées avancées</summary>
+                  <p class="small">
+                    Chaque point peut être déplacé dans sa cellule. Les cellules
+                    rectangulaires restent définies par les axes ; leurs
+                    pressions uniformes sont une approximation distincte des
+                    forces ponctuelles.
+                  </p>
+                  <div id="pointCoordinates" class="table-scroll"></div>
+                </details>
+                </div>
+                <p id="geometryNotice" class="notice" hidden></p>
+              </div>
+              <section class="config-panel" id="config-3">
+                <div class="panel-heading">
+                  <span class="step-label">PARAMÈTRES / 04</span>
+                  <h2>Comportement du radier</h2>
+                </div>
+                <div id="thicknessGroup" class="btn-group-segmented">
+                  <button type="button" class="btn-segmented" data-thick="0">
+                    Souple</button
+                  ><button type="button" class="btn-segmented" data-thick="0.4">
+                    0,40 m</button
+                  ><button
+                    type="button"
+                    class="btn-segmented active"
+                    data-thick="0.6"
+                  >
+                    0,60 m</button
+                  ><button type="button" class="btn-segmented" data-thick="0.8">
+                    0,80 m</button
+                  ><button type="button" class="btn-segmented" data-thick="999">
+                    Rigide
+                  </button>
+                </div>
+                <div class="parameter-grid">
+                  <label
+                    >Épaisseur du radier (m)<input
+                      id="thickness"
+                      type="number"
+                      min="0"
+                      max="10"
+                      step="any"
+                      value="0.6" /></label
+                  ><label
+                    >Module béton Eb (MPa)<input
+                      id="Eb"
+                      type="number"
+                      min="0"
+                      step="any"
+                      value="32164" /></label
+                  ><label
+                    >Poisson béton νb<input
+                      id="nub"
+                      type="number"
+                      min="0"
+                      max="0.499"
+                      step="any"
+                      value="0.2" /></label
+                  ><label
+                    >Coefficient exploratoire α<input
+                      id="alpha"
+                      type="number"
+                      min="0"
+                      step="any"
+                      value="1.5"
+                  /></label>
+                </div>
+              </section>
+            </div>
+            <div data-slot="geometry-plan"></div>
+          </div>
+        </section>
+        <section class="route-page" id="page-loads" data-page="/loads" hidden>
+          <div class="loads-layout">
+            <div class="glass-card page-card" hidden>
+              <section class="config-panel" id="config-2">
+                <p class="eyebrow">SOLLICITATIONS NETTES</p>
+                <h2>Configurer le chargement</h2>
+                <div id="loadingEditor"></div>
+              </section>
+            </div>
+            <div data-slot="loads-plan"></div>
+          </div>
+          <div class="glass-card" data-slot="loads-summary" hidden></div>
+        </section>
+        <section
+          id="page-calculate"
+          class="route-page"
+          data-page="/calculate"
+          hidden
+        >
+          <div class="glass-card page-card calculate-card">
+            <p class="eyebrow">ÉTAPE 04 · CALCUL ANALYTIQUE</p>
+            <h2>Vérifier avant de calculer</h2>
+            <div id="preflight" hidden></div>
+            <button
+              id="launchCalculation"
+              class="btn-primary"
+              type="submit"
+              form="parameters"
+            >
+              Lancer le calcul
+            </button>
+          </div>
+        </section>
+        <section
+          class="route-page"
+          id="page-results"
+          data-page="/results"
+          hidden
+        >
+          <div class="glass-card page-card extreme-summary-card">
+            <label for="sampleResolution" hidden
+              >Échantillonnage spatial<select id="sampleResolution">
+                <option value="11">11 × 11</option>
+                <option value="21">21 × 21</option>
+                <option value="41">41 × 41</option>
+              </select></label
+            >
+            <div id="extremeMetrics" class="overview-grid"></div>
+            <p id="samplingNote" class="small" hidden></p>
+          </div>
+          <div class="results-layout">
+            <div id="resultsEmpty" class="glass-card results-empty" hidden>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 4v16h16M7 14l4-5 4 3 5-7" /></svg
+              ><span class="eyebrow">RÉSULTATS EN ATTENTE</span>
+              <h2>Vos données ont évolué.</h2>
+              <p>
+                Relancez le calcul pour afficher les résultats correspondant à
+                votre configuration.
+              </p>
+              <button
+                class="btn-primary"
+                type="submit"
+                form="parameters"
+                id="emptyCalculate"
+              >
+                Recalculer l’étude
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14m-5-5 5 5-5 5" />
+                </svg>
+              </button>
+            </div>
+            <div id="resultsPanel" class="results-panel">
+              <section
+                class="card glass-card chart-card"
+                aria-labelledby="settlement-title"
+              >
+                <div class="card-header">
+                  <div class="card-title">
+                    <span class="eyebrow">RÉPONSE DE LA FONDATION</span>
+                    <h2 id="settlement-title">Profil de tassement</h2>
+                  </div>
+                  <div class="chart-actions">
+                    <button
+                      type="button"
+                      class="btn-export"
+                      id="btnExportPng"
+                      title="Télécharger le graphe PNG haute résolution"
+                    >
+                      <svg
+                        class="icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.65"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4" /></svg
+                      ><span>Exporter PNG</span></button
+                    ><button
+                      type="button"
+                      class="btn-expand-fs"
+                      id="btnFullCurve"
+                      title="Plein écran (Échap pour fermer)"
+                      aria-label="Agrandir le graphique"
+                    >
+                      <svg
+                        class="icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.65"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="chart-toolbar">
+                  <div class="btn-group-segmented" id="graphModeGroup">
+                    <button
+                      type="button"
+                      class="btn-segmented active"
+                      data-gmode="settlement"
+                    >
+                      Tassements</button
+                    ><button
+                      type="button"
+                      class="btn-segmented"
+                      data-gmode="shear"
+                    >
+                      Cisaillement</button
+                    ><button
+                      type="button"
+                      class="btn-segmented"
+                      data-gmode="convergence"
+                    >
+                      Convergence
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    id="btnZoomY"
+                    class="btn-zoom"
+                    title="Ajuster l’échelle verticale"
+                  >
+                    <svg
+                      class="icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.65"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="7" />
+                      <path d="M12 2v5m0 10v5M2 12h5m10 0h5" /></svg
+                    ><span>Zoom +</span>
+                  </button>
+                </div>
+                <div class="card-body chart-body">
+                  <div class="graph-wrapper">
+                    <svg
+                      id="curveSvg"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 850 580"
+                      role="img"
+                      aria-label="Graphique interactif des résultats de calcul"
+                    ></svg>
+                  </div>
+                </div>
+                <p class="mobile-chart-hint">
+                  Glissez horizontalement pour explorer le graphique, ou
+                  ouvrez-le en plein écran.
+                </p>
+                <div class="chart-footer">
+                  <label class="switch-label"
+                    ><input id="showComparison" type="checkbox" checked /><span
+                      class="switch-track"
+                    ></span
+                    >Comparer les comportements</label
+                  ><span class="chart-unit"
+                    >Souple · 0,40 · 0,60 · 0,80 m · Rigide</span
+                  >
+                </div>
+              </section>
+            </div>
+            <div data-slot="results-plan"></div>
+          </div>
+          <div data-slot="results-observation"></div>
+          <section class="card glass-card shear-card" id="shearPanel">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="eyebrow">LECTURE DES INTERFACES</span>
+                <h2>Effort tranchant inter-mailles</h2>
+              </div>
+              <span id="shearSummaryBadge" class="soft-pill"
+                >Interfaces · indicatif</span
+              >
+            </div>
+            <div class="card-body table-scroll">
+              <table id="shearTable">
+                <thead>
+                  <tr>
+                    <th>Frontière</th>
+                    <th>Saut Δq (kPa)</th>
+                    <th>Δs courbure (mm)</th>
+                    <th>Distorsion β</th>
+                    <th>
+                      <span><i>V</i><sub>Ed</sub></span> (kN/m)
+                    </th>
+                    <th>
+                      <span><i>V</i><sub>Rd,c</sub></span> (kN/m)
+                    </th>
+                    <th>
+                      <span
+                        ><i>τ</i><sub>Ed</sub> / <i>v</i><sub>Rd,c</sub></span
+                      >
+                    </th>
+                    <th>Comparaison indicative</th>
+                  </tr>
+                </thead>
+                <tbody id="shearTableBody"></tbody>
+              </table>
+            </div>
+            <div class="table-note">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v6m0-10v1" /></svg
+              >Comparaison indicative au repère EC2. Ne constitue pas une
+              vérification structurelle complète.
+            </div>
+          </section>
+        </section>
+        <section
+          class="route-page"
+          id="page-materials"
+          data-page="/materials"
+          hidden
+        >
+          <div class="glass-card materials-toolbar">
+            <label for="materialSearch"
+              >Rechercher un sol<input
+                id="materialSearch"
+                type="search"
+                placeholder="Nom, famille…" /></label
+            ><label for="materialFamily"
+              >Famille géotechnique<select id="materialFamily">
+                <option value="">Toutes les familles</option>
+              </select></label
+            ><span id="materialCount" role="status"></span>
+          </div>
+          <div id="materialList" class="material-list"></div>
+          <div id="materialDetail" class="glass-card page-card" hidden></div>
+        </section>
+        <section class="route-page" id="page-report" data-page="/report" hidden>
+          <div class="report-actions">
+            <div class="report-actions-row">
+              <label for="reportFileName" class="report-filename-label"
+                >Nom du fichier PDF<input
+                  id="reportFileName"
+                  type="text"
+                  maxlength="100"
+              /></label>
+              <button id="printReport" type="button" class="btn-primary">
+                Télécharger le PDF
+              </button>
+            </div>
+            <p class="small">
+              Dans la fenêtre d’impression, choisir « Enregistrer au format PDF »
+              et décocher « En-têtes et pieds de page ». Le nom est pré-rempli.
+            </p>
+          </div>
+          <article
+            id="reportContent"
+            class="glass-card page-card report-paper"
+          ></article>
+          <details class="glass-card calculation-record">
+            <summary>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18" /></svg
+              >Détail du calcul & impédances
+              <span
+                >Consulter les valeurs utilisées
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 5 7 7-7 7" /></svg
+              ></span>
+            </summary>
+            <div id="calculationSummary" hidden></div>
+          </details>
+        </section>
+        <section class="route-page" id="page-not-found" hidden>
+          <div class="glass-card page-card">
+            <h2>Page introuvable</h2>
+            <a href="/" data-route>Revenir au tableau de bord</a>
+          </div>
+        </section>
+      </div>
+      <div id="stepNavigation" class="step-navigation" hidden></div>
+      <div class="glass-card page-card common-notes" hidden>
+        <details class="input-review">
+          <summary>
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+              <path d="m3 12 9 5 9-5M3 16l9 5 9-5" />
+            </svg>
+            Récapitulatif des données
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 5 7 7-7 7" />
+            </svg>
+          </summary>
+          <div id="inputSummary" aria-live="polite"></div>
+        </details>
+        <details class="warnings-details">
+          <summary>
+            Hypothèses & points de vigilance <span id="warning-count"></span>
+          </summary>
+          <div id="warnings"></div>
+        </details>
+        <p class="small">
+          Outil d’étude préliminaire. Validation géotechnique nécessaire pour
+          les projets réels. Aucun calcul sismique réglementaire complet n’est
+          effectué.
+        </p>
+      </div>
+      <div id="scientificMethods" hidden>
+        <details class="glass-card methodology" id="methodology">
+          <summary>Méthodes, hypothèses et références scientifiques</summary>
+          <p>
+            Sol homogène, isotrope, élastique linéaire ; tassement immédiat
+            seulement. Consolidation, fluage, plasticité, portance,
+            stratification, interaction avec la structure et contact unilatéral
+            non résolus. Les impédances rigides sont celles d’un demi-espace et
+            ne dépendent pas de H. L’interpolation entre ce plan et la solution
+            souple sur couche finie est exploratoire.
+          </p>
+          <p>
+            La classe RPS et les caractéristiques complémentaires ne remplacent
+            pas les essais et n’affectent pas directement le moteur élastique.
+          </p>
+          <p>
+            <a href="/docs/validation.md"
+              >Note de validation et comparaison au cas initial</a
+            >
+            · <a href="/docs/methodes.md">Formules et références</a> ·
+            <a href="/original/methode_manual_v2_rupture.html"
+              >Version HTML originale préservée</a
+            >
+          </p>
+        </details>
+      </div>
+      <div id="componentParking" hidden>
+        <section
+          class="card glass-card plan-card"
+          id="planCard"
+          aria-labelledby="plan-title"
+        >
+          <div class="card-header">
+            <div class="card-title">
+              <span class="eyebrow">GÉOMÉTRIE & CHARGEMENT</span>
+              <h2 id="plan-title">Plan du radier</h2>
+            </div>
+            <button
+              type="button"
+              class="btn-expand-fs"
+              id="btnFullRaft"
+              title="Plein écran (Échap pour fermer)"
+              aria-label="Agrandir le plan"
+            >
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5" />
+              </svg>
+            </button>
+          </div>
+          <div class="card-body schema-container">
+            <svg
+              id="raftSvg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 600 600"
+            >
+              <g id="raftViewport">
+                <g id="rulerX"></g>
+                <g id="rulerY"></g>
+                <g id="cellsGroup"></g>
+                <g id="interfacesGroup"></g>
+                <g id="columnsGroup"></g>
+                <g id="cutLineGroup"></g>
+                <g id="customPinsGroup"></g>
+                <g id="resultantGroup"></g>
+                <g id="hoverCrosshair" style="display: none">
+                  <path d="M-7 0H7M0-7V7" stroke="#a26249" />
+                </g>
+              </g>
+            </svg>
+            <input
+              id="inlineLoadEditor"
+              type="number"
+              step="any"
+              min="0"
+              class="inline-load-editor"
+              aria-label="Charge de la cellule en kN"
+              hidden
+            />
+          </div>
+          <div class="plan-footer" hidden>
+            <label class="switch-label"
+              ><input id="chkShowShearEdges" type="checkbox" checked /><span
+                class="switch-track"
+              ></span
+              >Interfaces indicatives</label
+            ><span>Dimensions en mètres</span>
+          </div>
+        </section>
+        <div class="glass-card observation-card">
+          <section class="observation-panel">
+            <div class="subheading">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="7" />
+                <path d="M12 2v5m0 10v5M2 12h5m10 0h5" />
+              </svg>
+              <h3>Coupe d’observation</h3>
+              <span>3 points</span>
+            </div>
+            <p class="small">
+              Placez vos points sur le plan ou renseignez leurs coordonnées.
+              Trajet P1 → P2 → P3.
+            </p>
+            <div class="points-inputs-grid">
+              <div class="point-card" id="cardPt1">
+                <div class="point-card-title">
+                  <span>Point 1</span><span></span>
+                </div>
+                <div class="point-coord-inputs">
+                  <label
+                    >X (m)<input
+                      id="inputX1"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      aria-label="X point 1" /></label
+                  ><label
+                    >Y (m)<input
+                      id="inputY1"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      aria-label="Y point 1"
+                  /></label>
+                </div>
+              </div>
+              <div class="point-card" id="cardPt2">
+                <div class="point-card-title">
+                  <span>Point 2</span><span></span>
+                </div>
+                <div class="point-coord-inputs">
+                  <label
+                    >X (m)<input
+                      id="inputX2"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      aria-label="X point 2" /></label
+                  ><label
+                    >Y (m)<input
+                      id="inputY2"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      aria-label="Y point 2"
+                  /></label>
+                </div>
+              </div>
+              <div class="point-card" id="cardPt3">
+                <div class="point-card-title">
+                  <span>Point 3</span><span></span>
+                </div>
+                <div class="point-coord-inputs">
+                  <label
+                    >X (m)<input
+                      id="inputX3"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      aria-label="X point 3" /></label
+                  ><label
+                    >Y (m)<input
+                      id="inputY3"
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      aria-label="Y point 3"
+                  /></label>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="load-summary">
+            <div class="subheading">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3v12m-4-4 4 4 4-4M4 21h16M6 18h12" />
+              </svg>
+              <h3>Résultante du chargement</h3>
+            </div>
+            <div id="resultants" class="result-grid" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+      <canvas id="exportCanvas" hidden></canvas>
+    </main>
+  </body>
+</html>

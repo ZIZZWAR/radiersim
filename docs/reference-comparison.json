@@ -1,0 +1,43 @@
+{
+  "point": {
+    "x": 7.5,
+    "y": 10
+  },
+  "parameters": {
+    "Es": 10,
+    "nu": 0.35,
+    "H": 20,
+    "Eb": 32164,
+    "nub": 0.2,
+    "alpha": 1.5
+  },
+  "results": [
+    {
+      "model": "Modèle A",
+      "flex": 42.73090034441092,
+      "rigid": 27.07,
+      "real": 37.01744913741851,
+      "correctedFlex": 41.15354314463329,
+      "correctedRigid": 40.06588569178687,
+      "correctedReal": 40.75674106747957
+    },
+    {
+      "model": "Modèle B",
+      "flex": 33.52969538321242,
+      "rigid": 27.07,
+      "real": 31.173052178009357,
+      "correctedFlex": 31.78717188126079,
+      "correctedRigid": 40.06588569178687,
+      "correctedReal": 34.80743421438875
+    },
+    {
+      "model": "Modèle C",
+      "flex": 31.04066499259415,
+      "rigid": 29.12,
+      "real": 30.339962895087897,
+      "correctedFlex": 28.98584680412089,
+      "correctedRigid": 43.093085944055204,
+      "correctedReal": 34.132487209131405
+    }
+  ]
+}

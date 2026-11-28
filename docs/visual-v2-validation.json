@@ -1,0 +1,74 @@
+{
+  "baseline": "7972610",
+  "scenarios": [
+    {
+      "name": "Cas initial",
+      "equal": true
+    },
+    {
+      "name": "preset-B",
+      "equal": true
+    },
+    {
+      "name": "preset-C",
+      "equal": true
+    },
+    {
+      "name": "uniform",
+      "equal": true
+    },
+    {
+      "name": "custom",
+      "equal": true
+    },
+    {
+      "name": "Sol modifié, épaisseur 0",
+      "equal": true
+    },
+    {
+      "name": "Sol modifié, épaisseur 0.8",
+      "equal": true
+    },
+    {
+      "name": "Sol modifié, épaisseur 999",
+      "equal": true
+    }
+  ],
+  "viewports": [
+    {
+      "width": 360,
+      "panels": 4,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 390,
+      "panels": 4,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 768,
+      "panels": 4,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 1024,
+      "panels": 4,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 1366,
+      "panels": 4,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 1440,
+      "panels": 4,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 1920,
+      "panels": 4,
+      "horizontalOverflow": false
+    }
+  ]
+}

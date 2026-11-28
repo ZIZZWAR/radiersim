@@ -1,0 +1,19 @@
+{
+  "name": "radier-geotech",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Calcul analytique de radiers rectangulaires avec géométrie, maillage et chargement personnalisables — phase 3",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.js",
+    "test:ui": "playwright test",
+    "check": "npm test && npm run test:ui"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844
+  },
+  "pageErrors": [],
+  "paths": [
+    "/",
+    "/soil",
+    "/geometry",
+    "/loads",
+    "/calculate",
+    "/results",
+    "/materials",
+    "/report"
+  ],
+  "example": "20 × 30 m ; 4 × 5 axes ; retraits 2,5 m ; N=25 000 kN uniforme ; Es=10 MPa, nu=0,35, H=20 m, d=0,6 m"
+}

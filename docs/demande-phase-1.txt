@@ -1,0 +1,271 @@
+# Évolution de l'application web de calcul analytique des tassements du radier — Phase 1
+
+## 1. Contexte et objectif
+
+Je te fournis le fichier `methode_manual_v2_rupture.html`, qui contient une application interactive de calcul analytique des tassements d'un radier.
+
+Mon objectif final est de transformer cette application en un véritable site web de calcul géotechnique accessible au public, disposant d'une base de données et d'un nom de domaine personnalisé.
+
+Cependant, nous allons procéder progressivement. Pour cette première phase, je souhaite généraliser les données d'entrée de l'application, sans procéder à son hébergement définitif.
+
+Analyse intégralement le code existant avant toute modification.
+
+## 2. Sélection de la classe de site selon le RPS
+
+Ajouter une section intitulée « Caractéristiques géotechniques du site ».
+
+Créer un menu déroulant permettant de sélectionner la classe du site conformément au RPS 2000, version 2011, notamment au tableau 9.1 :
+
+- S1 — Sol rocheux.
+- S2 — Sol ferme.
+- S3 — Sol meuble.
+- S4 — Sol mou.
+- S5 — Sol spécial.
+
+Pour chaque classe, afficher les caractéristiques réglementaires, les critères de classification et les références correspondantes.
+
+Pour le site S5, afficher un avertissement indiquant la nécessité d'une étude géotechnique spécifique.
+
+## 3. Sélection de la nature du sol
+
+Après la sélection de la classe du site, proposer un deuxième menu déroulant permettant de choisir la nature du sol.
+
+Constituer un catalogue comprenant notamment :
+
+- Rocher sain.
+- Rocher altéré.
+- Marne.
+- Argile plastique.
+- Argile molle.
+- Argile moyennement raide.
+- Argile raide.
+- Argile très consolidée.
+- Limon.
+- Sable lâche.
+- Sable moyennement compact.
+- Sable dense.
+- Gravier.
+- Sol personnalisé.
+
+Proposer les sols potentiellement compatibles avec la classe sélectionnée.
+
+Attention : la nature du sol ne suffit pas à déterminer sa classe RPS. La classification doit tenir compte des caractéristiques mécaniques, de l'épaisseur des couches et des résultats de reconnaissance géotechnique.
+
+## 4. Paramètres géotechniques dynamiques
+
+Lorsqu'un utilisateur sélectionne un sol, afficher automatiquement ses paramètres disponibles.
+
+### Paramètres nécessaires au moteur de calcul actuel
+
+| Paramètre | Symbole | Unité |
+|---|---|---|
+| Module de Young du sol | Es | MPa |
+| Coefficient de Poisson | νs | Sans unité |
+| Épaisseur de la couche compressible | H | m |
+
+### Paramètres géotechniques complémentaires
+
+| Paramètre | Symbole | Unité |
+|---|---|---|
+| Poids volumique | γ | kN/m³ |
+| Cohésion effective | c' | kPa |
+| Angle de frottement interne | φ' | ° |
+| Résistance au cisaillement non drainé | Su | kPa |
+| Vitesse des ondes de cisaillement | Vs | m/s |
+| Résistance à la pénétration standard | N60 | Sans unité |
+| Indice de plasticité | IP | % |
+| Teneur en eau | w | % |
+
+Distinguer visuellement les paramètres réellement utilisés dans le moteur de calcul actuel des paramètres complémentaires servant à caractériser et classifier le sol.
+
+Chaque paramètre doit être modifiable manuellement par l'utilisateur.
+
+Pour les valeurs proposées automatiquement :
+
+- Utiliser des références géotechniques fiables.
+- Indiquer la source de chaque valeur ou intervalle.
+- Afficher des valeurs minimales, typiques et maximales lorsqu'elles sont justifiées.
+- Identifier clairement les valeurs indicatives.
+- Ne jamais inventer des valeurs ni attribuer au RPS des paramètres qu'il ne définit pas.
+- Permettre de saisir directement les résultats d'un rapport géotechnique.
+
+Ajouter une option « Sol personnalisé » permettant de renseigner librement tous les paramètres.
+
+## 5. Création d'un catalogue de données géotechniques
+
+Créer une structure de données indépendante du moteur de calcul.
+
+Pour cette première phase, utiliser un fichier JSON structuré, facilement transférable ultérieurement vers une véritable base de données PostgreSQL ou Supabase.
+
+Chaque fiche de sol doit contenir :
+
+- Identifiant unique.
+- Nom du sol.
+- Famille géotechnique.
+- Classes RPS potentiellement compatibles.
+- Paramètres mécaniques.
+- Intervalles de valeurs.
+- Conditions d'utilisation.
+- Références bibliographiques.
+- Avertissements et limitations.
+
+Ne pas intégrer directement les caractéristiques des différents sols dans les fonctions mathématiques.
+
+## 6. Sélection du mode de chargement
+
+Remplacer le système actuel limité aux trois modèles prédéfinis par un système de chargement configurable.
+
+Conserver les trois modèles existants :
+
+- Modèle A : chargement symétrique avec noyau central.
+- Modèle B : chargement dissymétrique avec un côté plus chargé.
+- Modèle C : chargement excentré correspondant au scénario sismique existant.
+
+Ajouter les modes suivants :
+
+### Mode 1 — Chargement uniformément réparti
+
+L'utilisateur saisit une pression uniforme en kPa appliquée sur toute la surface du radier.
+
+### Mode 2 — Chargement symétrique
+
+Permettre de définir des charges symétriques sur les neuf points d'application existants.
+
+### Mode 3 — Chargement dissymétrique
+
+Permettre de définir des charges différentes selon les axes du radier.
+
+### Mode 4 — Chargement excentré
+
+Permettre de définir une répartition non uniforme des charges avec calcul automatique de l'excentricité et des moments résultants.
+
+### Mode 5 — Chargement personnalisé
+
+Afficher un tableau interactif permettant de modifier individuellement les neuf charges :
+
+| Axe | A | B | C |
+|---|---|---|---|
+| 1 | P_A1 | P_B1 | P_C1 |
+| 2 | P_A2 | P_B2 | P_C2 |
+| 3 | P_A3 | P_B3 | P_C3 |
+
+Les charges sont exprimées en kN.
+
+Calculer automatiquement :
+
+- La charge verticale totale.
+- Les pressions sur les surfaces tributaires.
+- Les moments résultants suivant X et Y.
+- Les excentricités du chargement.
+- La position de la résultante.
+
+Mettre à jour graphiquement les flèches de chargement sur le plan du radier.
+
+Ne pas assimiler un chargement prédéfini à un calcul sismique réglementaire complet.
+
+## 7. Adaptation du moteur de calcul
+
+C'est la partie la plus importante de cette évolution.
+
+Actuellement, plusieurs paramètres sont définis comme des constantes dans le fichier JavaScript, notamment Es, nu_s, H, Kz et Kry.
+
+De plus, les valeurs s0, thetaX et thetaY sont prédéfinies dans les modèles de chargement.
+
+Remplacer cette logique par un moteur entièrement paramétrique.
+
+Adapter notamment les fonctions :
+
+- `steinbrennerCorner()`
+- `cornerF()`
+- `rectSettlement()`
+- `calculateFlexibleSettlement()`
+- `getRigidSettlement()`
+- `getKrs()`
+- `getAttenuationFactor()`
+- `calculateRealSettlement()`
+- `computeInterfaceShearRows()`
+
+Les paramètres sélectionnés par l'utilisateur doivent réellement intervenir dans les calculs.
+
+Recalculer les impédances statiques, les tassements rigides et les rotations à partir des paramètres du sol et du chargement sélectionnés, en utilisant les formulations analytiques appropriées et vérifiées.
+
+Ne pas conserver les anciens résultats prédéfinis lorsque les données d'entrée changent.
+
+Respecter les méthodes analytiques existantes :
+
+- Steinbrenner-Newmark.
+- Gazetas (1991).
+- Horikoshi & Randolph (1997).
+- Interpolation entre le comportement souple et le comportement rigide.
+
+Vérifier les hypothèses, les unités, les conventions de signe, les résultantes et le domaine de validité des formulations.
+
+Si une formule ou un coefficient de calibration ne peut pas être généralisé scientifiquement, signaler explicitement cette limitation plutôt que d'inventer une solution.
+
+## 8. Interface utilisateur
+
+Conserver l'identité visuelle actuelle :
+
+- Thème clair.
+- Style académique et professionnel.
+- Couleurs existantes.
+- Graphiques interactifs.
+- Plan du radier.
+- Fonctionnalités existantes.
+- Export PNG.
+
+Organiser les nouveaux paramètres dans quatre sections :
+
+1. Classification du site RPS.
+2. Nature et caractéristiques du sol.
+3. Mode et valeurs de chargement.
+4. Épaisseur et comportement du radier.
+
+Ajouter un récapitulatif des données utilisées avant le lancement du calcul.
+
+Prévoir des contrôles de validation des données et afficher des messages d'erreur explicites en français.
+
+## 9. Architecture évolutive
+
+Organiser proprement le projet en séparant :
+
+- L'interface HTML.
+- Les styles CSS.
+- Le moteur de calcul.
+- Le catalogue géotechnique.
+- Le module de chargement.
+- La gestion des graphiques.
+- Les tests de validation.
+
+Préparer cette architecture pour une future intégration avec une base de données, une API et un hébergement web.
+
+Ne pas acheter de nom de domaine, créer de service payant ou publier le site à cette étape.
+
+## 10. Tests et validation
+
+Avant de terminer :
+
+- Vérifier que le cas initial reproduit les résultats de référence, ou documenter les corrections nécessaires et leurs conséquences.
+- Vérifier l'influence du module de Young sur les tassements.
+- Vérifier l'influence du coefficient de Poisson.
+- Vérifier l'influence de l'épaisseur de la couche compressible.
+- Vérifier l'influence du chargement.
+- Vérifier la cohérence des unités.
+- Tester tous les menus et modes de chargement.
+- Vérifier les cas limites souple et rigide.
+- Identifier les situations en dehors du domaine de validité du modèle.
+- Présenter l'application comme un outil d'étude préliminaire nécessitant une validation géotechnique pour les projets réels.
+
+## 11. Livrables attendus
+
+Je veux une application fonctionnelle, exécutable localement et directement testable dans mon navigateur.
+
+Fournis également un fichier README expliquant son fonctionnement, son architecture, les références scientifiques et les modifications effectuées.
+
+Tu as l'autorisation de restructurer le code et de créer les fichiers nécessaires.
+
+Conserve une copie de la version originale.
+
+Ne te limite pas à me proposer un plan ou des extraits de code : réalise intégralement les modifications demandées, teste l'application et livre le résultat fonctionnel.
+
+Arrête-toi à cette première phase. Je souhaite examiner et valider le résultat avant de passer aux prochaines évolutions.

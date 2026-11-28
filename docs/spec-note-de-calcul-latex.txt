@@ -1,0 +1,144 @@
+================================================================================
+CAHIER DES CHARGES TECHNIQUE — NOTE DE CALCUL (/report) & EXPORT PDF
+Projet : Radier Géotech (Phase 3)
+Objectif : Refonte visuelle en style "LaTeX académique noir & blanc"
+================================================================================
+
+1. ARCHITECTURE ACTUELLE DE LA NOTE DE CALCUL
+--------------------------------------------------------------------------------
+La génération et l'impression de la note de calcul reposent sur 4 fichiers :
+
+a) index.html (#page-report, lignes 1120+)
+   - Conteneur de la route "/report" :
+     * .report-actions : bouton #printReport ("Imprimer / enregistrer en PDF")
+       et texte d'information.
+     * <article id="reportContent" class="glass-card report-paper"> : zone où
+       est injecté le HTML généré par renderReport(ctx).
+
+b) src/pages.js
+   - À la navigation sur "/report" (dans refresh()), exécute :
+       if (activePath === "/report") $("reportContent").innerHTML = renderReport(ctx);
+   - Au clic sur #printReport :
+       $("printReport").addEventListener("click", () => {
+         refresh();
+         window.print();
+       });
+   - Important : la note est reconstruite dynamiquement à chaque affichage ou
+     impression à partir de l'état courant getContext().
+
+c) src/report.js
+   - Exporte :
+     * escapeHTML(value) (alias e)
+     * format(v, d = 3) (formatage fr-FR avec gestion de -0 et NaN -> "—")
+     * renderReport(ctx) : retourne une chaîne HTML complète injectée dans
+       #reportContent.
+
+d) src/pages.css (@media print, lignes 593-673)
+   - Gère la mise en page A4 (margin: 16mm), masque toute l'interface de
+     l'application (.app-header, .navigation-rail, .page-heading, .report-actions,
+     toutes les autres .route-page, etc.) et n'affiche que #page-report et
+     .report-paper sur fond blanc.
+
+
+2. CONTRAT DE DONNEES : L'OBJET ctx PASSE A renderReport(ctx)
+--------------------------------------------------------------------------------
+Construit par getContext() dans src/app.js (lignes 752-792) :
+
+- ctx.project : état complet du store (src/project-store.js, schéma v2)
+  * project.name : nom du projet (string)
+  * project.revision : numéro de révision (integer)
+  * project.schemaVersion : 2
+  * project.calculation?.calculatedAt : date ISO du dernier calcul valide
+  * project.inputs.siteClass : "S1" | "S2" | "S3" | "S4" | "S5"
+  * project.inputs.soilType : id du sol (14 fiches de base + 100 sols marocains ma-001..ma-100)
+  * project.inputs.soil : { Es, nu, H, gamma, c, phi, Su, Vs, N60, IP, w }
+  * project.inputs.concrete : { Eb, nub, alpha }
+  * project.inputs.raft : { geometryId, thickness, rigid }
+  * project.inputs.geometry : { B, L, nx, ny, mode, marginX0, marginX1, marginY0, marginY1, x, y, points }
+  * project.inputs.loading : { entry, total, distribution, coefficients, eccentricity, selfWeightNote, mode, uniformPressure, axes, loads }
+  * project.inputs.reportReference : référence du rapport géotechnique
+  * project.inputs.origins : provenance par paramètre { label, details }
+
+- ctx.catalog : contenu de data/soils.json (114 sols, parameterDefinitions, references)
+- ctx.rps : contenu de data/rps.json (classes S1..S5, critères, coefficients)
+- ctx.geometry : objet géométrie construit par buildGeometry() :
+  * B, L, nx, ny, x, y, area, perimeter, center
+  * ids : liste des cellules (ex. ["A1", "B1", ...])
+  * cells[id] : { x0, x1, y0, y1, area, cx, cy, tx, ty, col, row }
+  * interfaces : liste des interfaces entre mailles voisines
+- ctx.computed : boolean (true si les entrées actuelles correspondent au dernier calcul)
+- ctx.loadingLabel : libellé du mode de chargement actif
+- ctx.loadPressures : dictionnaire { [cellId]: "q = ... kPa" }
+- ctx.response : (si computed) { total, Mx, My, ex, ey, xR, yR, G, Kz, Krx, Kry, s0, thetaX, thetaY }
+- ctx.extremes : (si computed) { min: {x,y,s}, max: {x,y,s}, differential, maxBeta, resolution, count, dx, dy }
+- ctx.points : (si computed) [{ name, x, y, settlement }, ...] (points de coupe)
+- ctx.rows : (si computed) résultats par interface [{ id, dq, dsTot, dsCurv, beta, Ved, V_rdc, ratio, applicable }, ...]
+- Note : les alertes (#warnings) sont actuellement lues depuis le DOM via
+  document.querySelectorAll("#warnings p") dans renderReport(ctx).
+
+
+3. CONTENU ACTUEL GENERE PAR renderReport(ctx) (6 SECTIONS)
+--------------------------------------------------------------------------------
+1. En-tête (.report-heading) :
+   - Sur-titre, nom du projet, révision, schéma, résumé géométrique (B × L, surface,
+     nb cellules, nb interfaces), horodatage du calcul (ou message si périmé).
+2. Section 1 — Données du site et provenance :
+   - Classe RPS (S1..S5), nom du sol, critères RPS, source RPS, référence rapport.
+   - Tableau des 11 paramètres (Paramètre | Valeur saisie | Unité | Usage | Origine).
+3. Section 2 — Radier et chargement :
+   - Épaisseur (ou limite rigide), Eb, νb, α, mode de chargement.
+   - Tableau des charges par maille (Point | Charge verticale | Pression tributaire).
+   - Convention des signes (Z vers le haut, P vers le bas, Mx, My) et note poids propre.
+   - Périmètre, volume, centre, coordonnées des axes X/Y.
+   - Tableau des mailles (Point | X | Y | Surface | Centroïde X / Y).
+4. Section 3 — Hypothèses et méthodes analytiques :
+   - Hypothèses élastiques, demi-espace Gazetas, limites.
+   - Blocs <pre> avec les formules de Steinbrenner/Newmark, Gazetas, Krs, η et proxy cisaillement.
+5. Section 4 — Étapes et résultats numériques (affichée uniquement si ctx.computed === true) :
+   - Sinon : message d'avertissement ("Aucun résultat actuel à imprimer...").
+   - Si calculé :
+     * Tableau des grandeurs globales : N, Mx/My, ex/ey, Résultante X/Y, G, Kz, Krx/Kry, s0 rigide, Pentes X/Y.
+     * Tableau des extrêmes échantillonnés : Minimum, Maximum, Différentiel, β max, Résolution.
+     * Tableau des points de la coupe : Point, X, Y, Tassement (mm).
+     * Tableau des interfaces : Interface, Δq, Δs total, Δs courbure, β, Vproxy, VRd,c, Rapport indicatif.
+6. Section 5 — Limites et points de vigilance : liste issue de #warnings.
+7. Section 6 — Références : RPS 2000 v2011, Steinbrenner (1934), Bowles (1996),
+   Gazetas (1991), Horikoshi & Randolph (1997), NASEM (2024), EN 1992-1-1.
+
+
+4. SPECIFICATIONS POUR LE NOUVEAU DESIGN "LATEX ACADEMIQUE NOIR & BLANC"
+--------------------------------------------------------------------------------
+Contraintes techniques impératives :
+- Aucun backend, aucune dépendance npm/CDN externe obligatoire (fonctionne hors-ligne
+  via window.print() -> Enregistrer en PDF depuis le navigateur).
+- Tout le HTML doit rester généré dans renderReport(ctx) (src/report.js) et stylé
+  dans src/pages.css (avec règles dédiées .report-paper et @media print).
+- Ne pas casser les fonctions exportées : escapeHTML, format, renderReport.
+- Ne pas imprimer de résultats lorsque ctx.computed === false.
+- Conserver l'échappement XSS via escapeHTML() sur toutes les chaînes utilisateur.
+
+Directives visuelles "LaTeX académique noir & blanc" :
+1. Palette strictement monochrome (#000000 sur #FFFFFF, gris neutres #333/#555/#E5E5E5
+   uniquement pour les filets secondaires ou fonds d'encadrés très légers) — zéro couleur
+   Glass 02 (terracotta, ivoire, flou) dans .report-paper et à l'impression.
+2. Typographie académique :
+   - Corps et titres en serif classique ("Latin Modern Roman", "Computer Modern",
+     "CMU Serif", "Times New Roman", Georgia, serif), taille 10pt–10.5pt à l'impression,
+     interligne ~1.45, texte justifié (text-align: justify; hyphens: auto).
+   - Formules et variables en italique serif ou monospace propre (remplacer les <pre>
+     bruts par de vrais blocs d'équations centrés et numérotés (1), (2)... façon LaTeX).
+3. En-tête de document académique :
+   - Titre centré, sous-titre institutionnel/technique, métadonnées en grille sobre
+     encadrée par deux filets horizontaux (\toprule / \bottomrule), façon article/mémoire LaTeX.
+4. Tableaux style LaTeX `booktabs` :
+   - Aucune bordure verticale.
+   - Filet supérieur épais (1.5pt solid #000), filet sous en-tête (0.75pt solid #000),
+     filet inférieur épais (1.5pt solid #000), légendes numérotées ("Tableau 1 : ...").
+   - Alignement numérique à droite (font-variant-numeric: tabular-nums), texte à gauche.
+   - thead { display: table-header-group; } et tr { break-inside: avoid; } pour
+     une pagination A4 propre sur plusieurs pages.
+5. Mise en page A4 :
+   - @page { size: A4; margin: 20mm 18mm; } avec numérotation/en-tête sobre si supporté,
+     sauts de page maîtrisés (break-after: avoid sur h2/h3/h4, break-inside: avoid sur
+     blocs d'équations et encadrés).
+================================================================================

@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calcul Manuel — Analyse Analytique des Tassements du Radier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================================
+       1. VARIABLES ET THÈME GLOBAL (Modèle 1 : Académique Éditorial & Bronze)
+       ========================================================================= */
+    :root {
+      --bg-body: #fafaf9;
+      --bg-card: #ffffff;
+      --border-color: #e7e5e4;
+      --border-strong: #d6d3d1;
+      --border-focus: #b45309;
+      --text-main: #1c1917;
+      --text-muted: #57534e;
+      --primary: #1c1917;       /* Anthracite noble */
+      --primary-hover: #292524;
+      --primary-light: #fef3c7; /* Ambre doux pour états actifs */
+      --accent: #b45309;        /* Bronze éditorial */
+      --accent-dark: #92400e;
+      --accent-bg: #fffbeb;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --shadow-sm: 0 1px 3px 0 rgba(28, 25, 23, 0.04), 0 1px 2px -1px rgba(28, 25, 23, 0.03);
+      --shadow-md: 0 4px 12px -2px rgba(28, 25, 23, 0.06), 0 2px 4px -2px rgba(28, 25, 23, 0.04);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 20px 28px 44px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================================
+       2. EN-TÊTE ÉDITORIAL MINIMALISTE
+       ========================================================================= */
+    header.app-header {
+      text-align: center;
+      padding: 10px 0 22px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    header.app-header h1 {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--text-main);
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .header-accent-line {
+      width: 68px;
+      height: 2px;
+      background: var(--accent);
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    /* =========================================================================
+       3. PANNEAU DE CONTRÔLE PRINCIPAL (PARAMÈTRES)
+       ========================================================================= */
+    .control-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      align-items: center;
+    }
+
+    .btn-group-segmented {
+      display: flex;
+      background: #f5f5f4;
+      border: 1px solid var(--border-color);
+      padding: 4px;
+      border-radius: 9px;
+      gap: 4px;
+    }
+
+    .btn-segmented {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn-segmented:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-segmented.active {
+      background: var(--primary-light);
+      color: var(--accent-dark);
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.06);
+      font-weight: 700;
+    }
+
+    /* Section de définition libre des 3 points */
+    .points-selection-section {
+      margin-top: 18px;
+      padding: 16px 20px;
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+    }
+
+    .points-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .points-header-row h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .points-header-row h3 svg {
+      color: var(--accent);
+    }
+
+    .points-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .point-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .point-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .point-card.active-target {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.12);
+    }
+
+    .point-card-title {
+      font-size: 0.80rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .point-card.active-target .point-card-title {
+      color: var(--accent-dark);
+    }
+
+    .point-coord-inputs {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .coord-field {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .coord-field input {
+      width: 60px;
+      padding: 4px 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: right;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .coord-field input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.12);
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 11px 24px;
+      font-size: 0.90rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.18s ease, transform 0.1s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      padding: 11px 20px;
+      font-size: 0.90rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #f5f5f4;
+      color: var(--text-main);
+      border-color: #a8a29e;
+    }
+
+    /* =========================================================================
+       4. DISPOSITION PRINCIPALE À DEUX COLONNES
+       ========================================================================= */
+    .main-workspace {
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1100px) {
+      .main-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .card-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-color);
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-header h2 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-header h2 svg {
+      color: var(--accent);
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .btn-expand-fs {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-expand-fs:hover {
+      background: var(--accent-bg);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+    .card.card-fullscreen {
+      position: fixed;
+      inset: 20px;
+      z-index: 9999;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    }
+    .card.card-fullscreen .card-body {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card.card-fullscreen #raftSvg {
+      max-width: none;
+      height: 80vh;
+      width: auto;
+    }
+    .card.card-fullscreen .graph-wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card.card-fullscreen #curveSvg {
+      max-height: 80vh;
+      width: auto;
+      max-width: 100%;
+    }
+
+    /* =========================================================================
+       5. SCHÉMA DU RADIER 15 × 20 M (COLONNE GAUCHE)
+       ========================================================================= */
+    .schema-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    #raftSvg {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      user-select: none;
+      cursor: crosshair;
+    }
+
+    .cell-rect {
+      transition: fill 0.3s ease, stroke 0.2s ease;
+    }
+
+    /* =========================================================================
+       6. GRAPHE DE CUVETTE (COLONNE DROITE)
+       ========================================================================= */
+    .graph-wrapper {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    #curveSvg {
+      width: 100%;
+      height: auto;
+      min-height: 520px;
+      display: block;
+      background: #ffffff;
+    }
+
+    .btn-export {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      padding: 6px 14px;
+      font-size: 0.80rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-export:hover {
+      background: #f5f5f4;
+      border-color: #a8a29e;
+    }
+
+    .compare-toggle-label {
+      font-size: 0.80rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       EN-TÊTE ÉDITORIAL MINIMALISTE (MODÈLE 1)
+       ========================================================================= -->
+  <header class="app-header">
+    <h1>Calcul Manuel</h1>
+    <div class="header-accent-line"></div>
+  </header>
+
+  <!-- =========================================================================
+       PANNEAU DE CONTRÔLE PRINCIPAL
+       ========================================================================= -->
+  <div class="control-card">
+    <div class="control-grid">
+      <!-- Choix du Modèle (titres et sous-textes supprimés, centrés) -->
+      <div class="control-group">
+        <div class="btn-group-segmented" id="modelGroup">
+          <button type="button" class="btn-segmented active" data-model="Modèle A">Modèle A</button>
+          <button type="button" class="btn-segmented" data-model="Modèle B">Modèle B</button>
+          <button type="button" class="btn-segmented" data-model="Modèle C">Modèle C</button>
+        </div>
+      </div>
+
+      <!-- Choix de l'Épaisseur -->
+      <div class="control-group">
+        <div class="btn-group-segmented" id="thicknessGroup">
+          <button type="button" class="btn-segmented" data-thick="0.0">Souple</button>
+          <button type="button" class="btn-segmented" data-thick="0.40">d = 0,40 m</button>
+          <button type="button" class="btn-segmented active" data-thick="0.60">d = 0,60 m</button>
+          <button type="button" class="btn-segmented" data-thick="0.80">d = 0,80 m</button>
+          <button type="button" class="btn-segmented" data-thick="999.0">Rigide</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Boutons d'Action -->
+    <div class="action-buttons">
+      <button type="button" class="btn-primary" id="btnCalculate">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        Calculer
+      </button>
+      <button type="button" class="btn-secondary" id="btnReset">
+        Réinitialiser
+      </button>
+      <span id="calcStatusText" style="font-size: 0.82rem; color: var(--text-muted); margin-left: 8px;"></span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       DISPOSITION EN DEUX COLONNES
+       ========================================================================= -->
+  <div class="main-workspace">
+
+    <!-- COLONNE GAUCHE : SCHÉMA DU RADIER 15 × 20 M -->
+    <div class="col-left">
+      <div class="card">
+        <div class="card-header">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+            Plan du Radier
+          </h2>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label class="compare-toggle-label" style="font-size:0.78rem;">
+              <input type="checkbox" id="chkShowShearEdges" checked style="accent-color: #dc2626;">
+              Frontières Rupture EC2
+            </label>
+            <button type="button" class="btn-expand-fs" id="btnFullRaft" title="Plein écran (Échap pour fermer)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+            </button>
+          </div>
+        </div>
+        <div class="card-body schema-container">
+          <svg id="raftSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 470">
+            <defs>
+              <!-- Motif de hachures géotechniques pour décollement unilatéral (traction sol) -->
+              <pattern id="hatchTraction" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="10" stroke="#ef4444" stroke-width="2.5" />
+                <rect width="10" height="10" fill="#fee2e2" fill-opacity="0.35" />
+              </pattern>
+            </defs>
+
+            <!-- Groupe principal avec marges pour règles graduées -->
+            <g id="raftViewport" transform="translate(55, 30)">
+              <!-- Règles graduées externes en X (haut) -->
+              <g id="rulerX" stroke="#78716c" stroke-width="1">
+                <line x1="0" y1="-8" x2="270" y2="-8" />
+                <line x1="0" y1="-14" x2="0" y2="-8" /><text x="0" y="-18" font-size="10" text-anchor="middle" fill="#57534e">0</text>
+                <line x1="45" y1="-12" x2="45" y2="-8" /><text x="45" y="-18" font-size="9" text-anchor="middle" fill="#57534e">2.5 (A)</text>
+                <line x1="90" y1="-14" x2="90" y2="-8" /><text x="90" y="-18" font-size="10" text-anchor="middle" fill="#57534e">5.0</text>
+                <line x1="135" y1="-12" x2="135" y2="-8" /><text x="135" y="-18" font-size="9" text-anchor="middle" fill="#57534e">7.5 (B)</text>
+                <line x1="180" y1="-14" x2="180" y2="-8" /><text x="180" y="-18" font-size="10" text-anchor="middle" fill="#57534e">10.0</text>
+                <line x1="225" y1="-12" x2="225" y2="-8" /><text x="225" y="-18" font-size="9" text-anchor="middle" fill="#57534e">12.5 (C)</text>
+                <line x1="270" y1="-14" x2="270" y2="-8" /><text x="270" y="-18" font-size="10" text-anchor="middle" fill="#57534e">15.0 m</text>
+              </g>
+
+              <!-- Règles graduées externes en Y (gauche) -->
+              <g id="rulerY" stroke="#78716c" stroke-width="1">
+                <line x1="-8" y1="0" x2="-8" y2="360" />
+                <line x1="-14" y1="0" x2="-8" y2="0" /><text x="-18" y="4" font-size="10" text-anchor="end" fill="#57534e">20 m</text>
+                <line x1="-12" y1="45" x2="-8" y2="45" /><text x="-18" y="49" font-size="9" text-anchor="end" fill="#57534e">17.5 (1)</text>
+                <line x1="-14" y1="112.5" x2="-8" y2="112.5" /><text x="-18" y="116" font-size="9" text-anchor="end" fill="#57534e">13.75</text>
+                <line x1="-12" y1="180" x2="-8" y2="180" /><text x="-18" y="184" font-size="9" text-anchor="end" fill="#57534e">10.0 (2)</text>
+                <line x1="-14" y1="247.5" x2="-8" y2="247.5" /><text x="-18" y="251" font-size="9" text-anchor="end" fill="#57534e">6.25</text>
+                <line x1="-12" y1="315" x2="-8" y2="315" /><text x="-18" y="319" font-size="9" text-anchor="end" fill="#57534e">2.5 (3)</text>
+                <line x1="-14" y1="360" x2="-8" y2="360" /><text x="-18" y="364" font-size="10" text-anchor="end" fill="#57534e">0 m</text>
+              </g>
+
+              <!-- Les 9 Mailles Rectangulaires -->
+              <g id="cellsGroup"></g>
+
+              <!-- Les 12 Frontières Inter-Mailles (Rupture Effort Tranchant EC2) -->
+              <g id="interfacesGroup"></g>
+
+              <!-- Ligne de coupe dynamique reliant les points choisis par l'utilisateur -->
+              <g id="cutLineGroup"></g>
+
+              <!-- Les 9 Charges (Flèches sur Plan d'Appui - Modèle 2) -->
+              <g id="columnsGroup"></g>
+
+              <!-- Marqueurs des points personnalisés placés par l'utilisateur -->
+              <g id="customPinsGroup"></g>
+
+              <!-- Réticule de visée lors du survol -->
+              <g id="hoverCrosshair" style="display:none; pointer-events:none;">
+                <circle cx="0" cy="0" r="4" fill="none" stroke="#b45309" stroke-width="1.5" />
+                <line x1="-8" y1="0" x2="8" y2="0" stroke="#b45309" stroke-width="1.5" />
+                <line x1="0" y1="-8" x2="0" y2="8" stroke="#b45309" stroke-width="1.5" />
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLONNE DROITE : LE GRAPHE RÉSULTAT -->
+    <div class="col-right">
+      <div class="card">
+        <div class="card-header">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            Cuvette de Tassement Analytique
+          </h2>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:nowrap;">
+            <div class="btn-group-segmented" id="graphModeGroup" style="padding:2px;">
+              <button type="button" class="btn-segmented active" data-gmode="settlement" style="padding:5px 10px; font-size:0.76rem;">Cuvette Tassement</button>
+              <button type="button" class="btn-segmented" data-gmode="shear" style="padding:5px 10px; font-size:0.76rem;">Effort Tranchant EC2</button>
+              <button type="button" class="btn-segmented" data-gmode="convergence" style="padding:5px 10px; font-size:0.76rem;">Diaphragme Rigide (%)</button>
+            </div>
+            <button type="button" class="btn-export" id="btnExportPng" style="white-space:nowrap;" title="Télécharger le graphe au format PNG haute résolution">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Exporter PNG
+            </button>
+            <button type="button" class="btn-expand-fs" id="btnFullCurve" title="Plein écran (Échap pour fermer)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="graph-wrapper">
+            <button type="button" id="btnZoomY" title="Zoomer verticalement sur les courbes pour voir l'espacement" style="position:absolute; top:10px; right:10px; z-index:5; display:inline-flex; align-items:center; gap:5px; background:#ffffff; border:1px solid var(--border-strong); color:var(--text-main); padding:5px 10px; border-radius:7px; font-size:0.78rem; font-weight:700; cursor:pointer; box-shadow:var(--shadow-sm);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+              <span>Zoom +</span>
+            </button>
+            <svg id="curveSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 580"></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TABLEAU DIAGNOSTIC DES 12 FRONTIÈRES INTER-MAILLES (PHASE 5) -->
+  <div class="card" style="margin-top:24px;">
+    <div class="card-header">
+      <h2>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        Frontières Inter-Mailles — Effort Tranchant
+      </h2>
+    </div>
+    <div class="card-body" style="overflow-x:auto;">
+      <table id="shearTable" style="width:100%; border-collapse:collapse; font-size:0.84rem; text-align:left;">
+        <thead>
+          <tr style="border-bottom:2px solid var(--border-strong); color:var(--text-muted); font-size:0.75rem; text-transform:uppercase;">
+            <th style="padding:8px 10px;">Frontière</th>
+            <th style="padding:8px 10px;">Saut Δq (kPa)</th>
+            <th style="padding:8px 10px;">Δs courbure (mm)</th>
+            <th style="padding:8px 10px;">Distorsion β</th>
+            <th style="padding:8px 10px;"><span style="font-family:Georgia,'Times New Roman',serif;text-transform:none;"><i>V</i><sub>Ed</sub></span> (kN/m)</th>
+            <th style="padding:8px 10px;"><span style="font-family:Georgia,'Times New Roman',serif;text-transform:none;"><i>V</i><sub>Rd,c</sub></span> (kN/m)</th>
+            <th style="padding:8px 10px;"><span style="font-family:Georgia,'Times New Roman',serif;text-transform:none;"><i>τ</i><sub>Ed</sub> / <i>v</i><sub>Rd,c</sub></span></th>
+            <th style="padding:8px 10px;">Diagnostic EC2</th>
+          </tr>
+        </thead>
+        <tbody id="shearTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Canvas invisible servant pour l'export haute résolution PNG -->
+  <canvas id="exportCanvas" style="display:none;"></canvas>
+
+  <!-- =========================================================================
+       8. JAVASCRIPT PUR : CONSTANTES, MOTEUR ANALYTIQUE, GESTION UI & TRACÉ
+       (MODÈLE DE CALCUL STRICTEMENT INCHANGÉ)
+       ========================================================================= -->
+  <script>
+    /* =========================================================================
+       CONSTANTES DU PROJET (Strictement fidèles aux Notes de Calcul)
+       ========================================================================= */
+    const Es     = 10000.0;    // kPa (Module de Young du sol E' = 10 MPa)
+    const nu_s   = 0.35;       // Coefficient de Poisson du sol
+    const H      = 20.0;       // m (Épaisseur de la couche d'argile compressible)
+
+    const Eb     = 32164000.0; // kPa (Module du béton C25/30 Eb = 32 164 MPa)
+    const nu_b   = 0.20;       // Coefficient de Poisson du béton
+    const B      = 15.0;       // m (Largeur du radier)
+    const L      = 20.0;       // m (Longueur du radier)
+    const alpha  = 1.5;        // Calage géotechnique exact de Horikoshi & Randolph (1997)
+
+    // Impédances statiques de Gazetas (1991)
+    const Kz     = 332452.0;   // kN/m
+    const Kry    = 11.85e6;    // kNm/rad
+
+    // Géométrie des 9 mailles tributaires : [x0, x1, y0, y1, surface Si]
+    const CELLS = {
+      'A1': { x0: 0.0,  x1: 5.0,  y0: 13.75, y1: 20.00, area: 31.25, cx: 2.5,  cy: 17.5 },
+      'B1': { x0: 5.0,  x1: 10.0, y0: 13.75, y1: 20.00, area: 31.25, cx: 7.5,  cy: 17.5 },
+      'C1': { x0: 10.0, x1: 15.0, y0: 13.75, y1: 20.00, area: 31.25, cx: 12.5, cy: 17.5 },
+      'A2': { x0: 0.0,  x1: 5.0,  y0: 6.25,  y1: 13.75, area: 37.50, cx: 2.5,  cy: 10.0 },
+      'B2': { x0: 5.0,  x1: 10.0, y0: 6.25,  y1: 13.75, area: 37.50, cx: 7.5,  cy: 10.0 },
+      'C2': { x0: 10.0, x1: 15.0, y0: 6.25,  y1: 13.75, area: 37.50, cx: 12.5, cy: 10.0 },
+      'A3': { x0: 0.0,  x1: 5.0,  y0: 0.00,  y1: 6.25,  area: 31.25, cx: 2.5,  cy: 2.5  },
+      'B3': { x0: 5.0,  x1: 10.0, y0: 0.00,  y1: 6.25,  area: 31.25, cx: 7.5,  cy: 2.5  },
+      'C3': { x0: 10.0, x1: 15.0, y0: 0.00,  y1: 6.25,  area: 31.25, cx: 12.5, cy: 2.5  }
+    };
+
+    // Descente de charge des 3 modèles (kN)
+    const LOADS = {
+      'Modèle A': {
+        name: 'Modèle A (Noyau central symétrique)',
+        loads: { A1: 750, B1: 1000, C1: 750, A2: 1000, B2: 2000, C2: 1000, A3: 750, B3: 1000, C3: 750 },
+        totLoad: 9000,
+        s0: 27.07, thetaY: 0.0, thetaX: 0.0
+      },
+      'Modèle B': {
+        name: 'Modèle B (Côté lourd axe A)',
+        loads: { A1: 1200, B1: 1000, C1: 600, A2: 1500, B2: 1200, C2: 700, A3: 1200, B3: 1000, C3: 600 },
+        totLoad: 9000,
+        s0: 27.07, thetaY: 0.000843, thetaX: 0.0
+      },
+      'Modèle C': {
+        name: 'Modèle C (Angle + Séisme RPS)',
+        loads: { A1: 3080, B1: 1480, C1: 80, A2: 2200, B2: 900, C2: 0, A3: 1420, B3: 520, C3: 0 },
+        tractions: { C2: -200, C3: -480 },
+        totLoad: 9680,
+        s0: 29.12, thetaY: 0.001184, thetaX: 0.001085
+      }
+    };
+
+    /* =========================================================================
+       2. MOTEUR ANALYTIQUE (Steinbrenner, Gazetas, Horikoshi & Randolph)
+       ========================================================================= */
+    function steinbrennerCorner(bVal, lVal, hVal = 20.0, eVal = 10000.0, nuVal = 0.35) {
+      if (bVal <= 1e-6 || lVal <= 1e-6) return 0.0;
+      const m = lVal / bVal;
+      const n = hVal / bVal;
+
+      const term_m = Math.sqrt(m * m + 1.0);
+      const term_mn = Math.sqrt(m * m + n * n + 1.0);
+      const term_n = Math.sqrt(1.0 + n * n);
+
+      const A0 = m * Math.log(((1.0 + term_m) * term_mn) / (m * (1.0 + term_mn)));
+      const A1 = Math.log(((m + term_m) * term_n) / (m + term_mn));
+      const A2 = m / (n * term_mn);
+
+      const F1 = (A0 + A1) / Math.PI;
+      const F2 = (n / (2.0 * Math.PI)) * Math.atan(A2);
+
+      const factorNu = (1.0 - 2.0 * nuVal) / (1.0 - nuVal);
+      const Is = F1 + factorNu * F2;
+      return (bVal / eVal) * (1.0 - nuVal * nuVal) * Is;
+    }
+
+    function cornerF(X, Y, hVal = 20.0, eVal = 10000.0, nuVal = 0.35) {
+      if (Math.abs(X) < 1e-6 || Math.abs(Y) < 1e-6) return 0.0;
+      const bVal = Math.min(Math.abs(X), Math.abs(Y));
+      const lVal = Math.max(Math.abs(X), Math.abs(Y));
+      return Math.sign(X) * Math.sign(Y) * steinbrennerCorner(bVal, lVal, hVal, eVal, nuVal);
+    }
+
+    function rectSettlement(x0, x1, y0, y1, xp, yp, q) {
+      if (Math.abs(q) < 1e-9) return 0.0;
+      const t1 = cornerF(x1 - xp, y1 - yp, H, Es, nu_s);
+      const t2 = cornerF(x0 - xp, y1 - yp, H, Es, nu_s);
+      const t3 = cornerF(x1 - xp, y0 - yp, H, Es, nu_s);
+      const t4 = cornerF(x0 - xp, y0 - yp, H, Es, nu_s);
+      return q * (t1 - t2 - t3 + t4);
+    }
+
+    // Calcul du tassement souple Steinbrenner-Newmark en (xp, yp) en mm
+    function calculateFlexibleSettlement(modelKey, xp, yp) {
+      const model = LOADS[modelKey];
+      let sTot = 0.0;
+      for (const [cellKey, cell] of Object.entries(CELLS)) {
+        const P = model.loads[cellKey] || 0.0;
+        const q = P / cell.area;
+        sTot += rectSettlement(cell.x0, cell.x1, cell.y0, cell.y1, xp, yp, q);
+      }
+      return sTot * 1000.0; // m -> mm
+    }
+
+    // Plan cinématique rigide de Gazetas (1991) en (xp, yp) en mm
+    function getRigidSettlement(modelKey, xp, yp) {
+      const model = LOADS[modelKey];
+      const xG = 7.50;
+      const yG = 10.00;
+      return model.s0 + model.thetaY * (xG - xp) * 1000.0 + model.thetaX * (yp - yG) * 1000.0;
+    }
+
+    // Ratio de rigidité Horikoshi & Randolph (1997)
+    function getKrs(d) {
+      if (d <= 0.0) return 0.0;
+      const ratioE = (Eb * (1.0 - nu_s * nu_s)) / (Es * (1.0 - nu_b * nu_b));
+      return 5.57 * ratioE * Math.sqrt(B / L) * Math.pow(d / L, 3);
+    }
+
+    // Facteur d'atténuation hyperbolique η(d)
+    function getAttenuationFactor(d) {
+      if (d <= 0.0) return 1.0;
+      if (d >= 100.0) return 0.0;
+      const krs = getKrs(d);
+      return 1.0 / (1.0 + alpha * krs);
+    }
+
+    // Tassement réel à l'épaisseur d en mm
+    function calculateRealSettlement(modelKey, xp, yp, d) {
+      if (d <= 0.0) return calculateFlexibleSettlement(modelKey, xp, yp);
+      if (d >= 100.0) return getRigidSettlement(modelKey, xp, yp);
+      const sFlx = calculateFlexibleSettlement(modelKey, xp, yp);
+      const sRgd = getRigidSettlement(modelKey, xp, yp);
+      const eta = getAttenuationFactor(d);
+      return sRgd + (sFlx - sRgd) * eta;
+    }
+
+    /* =========================================================================
+       3. ÉTAT DE L'APPLICATION (Sélection progressive 1 -> 2 -> 3 points)
+       ========================================================================= */
+    const appState = {
+      modelKey: 'Modèle A',
+      thickness: 0.60,
+      placedCount: 0,              // Nombre de points actuellement placés (0, 1, 2 ou 3)
+      activePointIndex: 0,         // Index du point ciblé pour le prochain clic (0, 1 ou 2)
+      manualTargetSelected: false, // True si l'utilisateur a cliqué directement sur une carte Point
+      customPoints: [null, null, null],
+      showComparison: true,
+      graphMode: 'settlement',     // 'settlement' | 'shear'
+      showShearEdges: true,
+      zoomY: false
+    };
+
+    const INTERFACES_12 = [
+      { c1: 'A1', c2: 'B1', L_int: 6.25, L_span: 5.0, ori: 'V', x1: 5.0, y1: 13.75, x2: 5.0, y2: 20.00 },
+      { c1: 'B1', c2: 'C1', L_int: 6.25, L_span: 5.0, ori: 'V', x1: 10.0, y1: 13.75, x2: 10.0, y2: 20.00 },
+      { c1: 'A2', c2: 'B2', L_int: 7.50, L_span: 5.0, ori: 'V', x1: 5.0, y1: 6.25, x2: 5.0, y2: 13.75 },
+      { c1: 'B2', c2: 'C2', L_int: 7.50, L_span: 5.0, ori: 'V', x1: 10.0, y1: 6.25, x2: 10.0, y2: 13.75 },
+      { c1: 'A3', c2: 'B3', L_int: 6.25, L_span: 5.0, ori: 'V', x1: 5.0, y1: 0.00, x2: 5.0, y2: 6.25 },
+      { c1: 'B3', c2: 'C3', L_int: 6.25, L_span: 5.0, ori: 'V', x1: 10.0, y1: 0.00, x2: 10.0, y2: 6.25 },
+      { c1: 'A1', c2: 'A2', L_int: 5.00, L_span: 7.5, ori: 'H', x1: 0.0, y1: 13.75, x2: 5.0, y2: 13.75 },
+      { c1: 'B1', c2: 'B2', L_int: 5.00, L_span: 7.5, ori: 'H', x1: 5.0, y1: 13.75, x2: 10.0, y2: 13.75 },
+      { c1: 'C1', c2: 'C2', L_int: 5.00, L_span: 7.5, ori: 'H', x1: 10.0, y1: 13.75, x2: 15.0, y2: 13.75 },
+      { c1: 'A2', c2: 'A3', L_int: 5.00, L_span: 7.5, ori: 'H', x1: 0.0, y1: 6.25, x2: 5.0, y2: 6.25 },
+      { c1: 'B2', c2: 'B3', L_int: 5.00, L_span: 7.5, ori: 'H', x1: 5.0, y1: 6.25, x2: 10.0, y2: 6.25 },
+      { c1: 'C2', c2: 'C3', L_int: 5.00, L_span: 7.5, ori: 'H', x1: 10.0, y1: 6.25, x2: 15.0, y2: 6.25 }
+    ];
+
+    function ec2ShearCapacity(d) {
+      if (d <= 0.0 || d >= 100.0) return { v_rdc: 0.0, V_rdc: 0.0 };
+      const dEff = 0.9 * d;
+      const k = Math.min(2.0, 1.0 + Math.sqrt(0.2 / dEff));
+      const fck = 25.0, rhoL = 0.005;
+      const vMin = 0.035 * Math.pow(k, 1.5) * Math.sqrt(fck);
+      const vRdc = Math.max(0.12 * k * Math.pow(100.0 * rhoL * fck, 1.0 / 3.0), vMin);
+      return { v_rdc: vRdc, V_rdc: vRdc * 1000.0 * dEff };
+    }
+
+    function computeInterfaceShearRows(modelKey, d) {
+      const model = LOADS[modelKey];
+      const cap = ec2ShearCapacity(d);
+      const isFlexOrRigid = (d <= 0.0 || d >= 100.0);
+      const EIeff = isFlexOrRigid ? 0.0 : 0.5 * Eb * Math.pow(d, 3) / (12.0 * (1.0 - nu_b * nu_b));
+      return INTERFACES_12.map(itf => {
+        const c1 = CELLS[itf.c1], c2 = CELLS[itf.c2];
+        const q1 = (model.loads[itf.c1] || 0) / c1.area;
+        const q2 = (model.loads[itf.c2] || 0) / c2.area;
+        const dq = Math.abs(q1 - q2);
+        const s1 = calculateRealSettlement(modelKey, c1.cx, c1.cy, d);
+        const s2 = calculateRealSettlement(modelKey, c2.cx, c2.cy, d);
+        const sr1 = getRigidSettlement(modelKey, c1.cx, c1.cy);
+        const sr2 = getRigidSettlement(modelKey, c2.cx, c2.cy);
+        const dsTot = Math.abs(s1 - s2);
+        const dsCurv = Math.abs((s1 - sr1) - (s2 - sr2));
+        const beta = dsTot / (itf.L_span * 1000.0);
+        const Ved = isFlexOrRigid ? 0.0 : (12.0 * EIeff / Math.pow(itf.L_span, 3)) * (dsCurv / 1000.0);
+        const ratio = cap.V_rdc > 0 ? Ved / cap.V_rdc : 0.0;
+        return { ...itf, id: `${itf.c1}|${itf.c2}`, dq, dsTot, dsCurv, beta, Ved, V_rdc: cap.V_rdc, v_rdc: cap.v_rdc, ratio };
+      }).sort((a, b) => b.ratio - a.ratio);
+    }
+
+    /* =========================================================================
+       4. INITIALISATION DE L'INTERFACE & ÉVÉNEMENTS
+       ========================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      initControls();
+      setActiveTargetCard(0, false);
+      renderRaftSchema();
+      updateComputationAndViews();
+    });
+
+    function initControls() {
+      // Choix du modèle de chargement
+      document.querySelectorAll('#modelGroup .btn-segmented').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#modelGroup .btn-segmented').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          appState.modelKey = btn.getAttribute('data-model');
+          renderRaftSchema();
+          updateComputationAndViews();
+        });
+      });
+
+      // Choix de l'épaisseur
+      document.querySelectorAll('#thicknessGroup .btn-segmented').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#thicknessGroup .btn-segmented').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          appState.thickness = parseFloat(btn.getAttribute('data-thick'));
+          renderRaftSchema();
+          updateComputationAndViews();
+        });
+      });
+
+      // Choix du mode graphique (Tassement vs Effort Tranchant EC2)
+      document.querySelectorAll('#graphModeGroup .btn-segmented').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#graphModeGroup .btn-segmented').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          appState.graphMode = btn.getAttribute('data-gmode');
+          updateComputationAndViews();
+        });
+      });
+
+      const chkShear = document.getElementById('chkShowShearEdges');
+      if (chkShear) {
+        chkShear.addEventListener('change', () => {
+          appState.showShearEdges = chkShear.checked;
+          renderRaftSchema();
+        });
+      }
+
+      const btnZoomY = document.getElementById('btnZoomY');
+      if (btnZoomY) {
+        btnZoomY.addEventListener('click', () => {
+          appState.zoomY = !appState.zoomY;
+          btnZoomY.style.background = appState.zoomY ? 'var(--primary-light)' : '#ffffff';
+          btnZoomY.style.borderColor = appState.zoomY ? 'var(--accent)' : 'var(--border-strong)';
+          btnZoomY.style.color = appState.zoomY ? 'var(--accent-dark)' : 'var(--text-main)';
+          btnZoomY.querySelector('span').textContent = appState.zoomY ? 'Vue 0–max' : 'Zoom +';
+          updateComputationAndViews();
+        });
+      }
+
+      // Cartes de sélection des points cibles (si présentes)
+      const pointCards = [
+        document.getElementById('cardPt1'),
+        document.getElementById('cardPt2'),
+        document.getElementById('cardPt3')
+      ].filter(Boolean);
+
+      pointCards.forEach((card, idx) => {
+        card.addEventListener('click', () => {
+          const targetIdx = Math.min(idx, appState.placedCount);
+          setActiveTargetCard(targetIdx, true);
+        });
+      });
+
+      // Écouteurs de changement manuel des coordonnées numériques (si présents)
+      for (let i = 1; i <= 3; i++) {
+        const inpX = document.getElementById(`inputX${i}`);
+        const inpY = document.getElementById(`inputY${i}`);
+        if (!inpX || !inpY) continue;
+
+        const handleManualInput = () => {
+          const valX = parseFloat(inpX.value);
+          const valY = parseFloat(inpY.value);
+          if (!isNaN(valX) || !isNaN(valY)) {
+            for (let k = 0; k < i; k++) {
+              if (!appState.customPoints[k]) {
+                appState.customPoints[k] = { x: 0.0, y: 0.0, name: `Point ${k + 1}` };
+                document.getElementById(`inputX${k + 1}`).value = '0.00';
+                document.getElementById(`inputY${k + 1}`).value = '0.00';
+              }
+            }
+            if (!isNaN(valX)) appState.customPoints[i - 1].x = Math.max(0, Math.min(15, valX));
+            if (!isNaN(valY)) appState.customPoints[i - 1].y = Math.max(0, Math.min(20, valY));
+            appState.placedCount = Math.max(appState.placedCount, i);
+            renderRaftSchema();
+            updateComputationAndViews();
+          }
+        };
+
+        inpX.addEventListener('input', handleManualInput);
+        inpY.addEventListener('input', handleManualInput);
+      }
+
+      // Clic libre sur le SVG du radier
+      const raftSvg = document.getElementById('raftSvg');
+      raftSvg.addEventListener('click', handleRaftClick);
+      raftSvg.addEventListener('mousemove', handleRaftMouseMove);
+      raftSvg.addEventListener('mouseleave', () => {
+        document.getElementById('hoverCrosshair').style.display = 'none';
+      });
+
+      // Bouton Calculer
+      document.getElementById('btnCalculate').addEventListener('click', () => {
+        updateComputationAndViews();
+        const stat = document.getElementById('calcStatusText');
+        stat.textContent = 'Profil recalculé.';
+        setTimeout(() => { stat.textContent = ''; }, 2500);
+      });
+
+      // Bouton Réinitialiser
+      document.getElementById('btnReset').addEventListener('click', () => {
+        appState.modelKey = 'Modèle A';
+        appState.thickness = 0.60;
+        document.querySelectorAll('#modelGroup .btn-segmented').forEach(b => b.classList.toggle('active', b.getAttribute('data-model') === 'Modèle A'));
+        document.querySelectorAll('#thicknessGroup .btn-segmented').forEach(b => b.classList.toggle('active', b.getAttribute('data-thick') === '0.60'));
+        appState.showComparison = true;
+
+        resetPoints();
+      });
+
+      // Export PNG
+      document.getElementById('btnExportPng').addEventListener('click', exportGraphAsPng);
+
+      // Boutons Plein Écran (Plan du Radier & Cuvette / Graphe)
+      const toggleCardFs = (btnId) => {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.card');
+          if (!card) return;
+          const isFs = card.classList.toggle('card-fullscreen');
+          document.body.style.overflow = isFs ? 'hidden' : '';
+        });
+      };
+      toggleCardFs('btnFullRaft');
+      toggleCardFs('btnFullCurve');
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.card.card-fullscreen').forEach(c => c.classList.remove('card-fullscreen'));
+          document.body.style.overflow = '';
+        }
+      });
+    }
+
+    function setActiveTargetCard(idx, isManual = false) {
+      appState.activePointIndex = idx;
+      appState.manualTargetSelected = isManual;
+      const pointCards = [
+        document.getElementById('cardPt1'),
+        document.getElementById('cardPt2'),
+        document.getElementById('cardPt3')
+      ].filter(Boolean);
+      pointCards.forEach((c, i) => {
+        const statusSpan = c.querySelector('.point-card-title span:last-child');
+        if (i === idx) {
+          c.classList.add('active-target');
+          statusSpan.textContent = '● ACTIF POUR CLIC';
+          statusSpan.style.color = '#b45309';
+        } else {
+          c.classList.remove('active-target');
+          if (i < appState.placedCount) {
+            statusSpan.textContent = 'Placé (cliquer pour modifier)';
+          } else {
+            statusSpan.textContent = 'En attente';
+          }
+          statusSpan.style.color = 'var(--text-muted)';
+        }
+      });
+    }
+
+    function resetPoints() {
+      appState.placedCount = 0;
+      appState.customPoints = [null, null, null];
+      for (let i = 1; i <= 3; i++) {
+        const ex = document.getElementById(`inputX${i}`), ey = document.getElementById(`inputY${i}`);
+        if (ex) ex.value = '';
+        if (ey) ey.value = '';
+      }
+      setActiveTargetCard(0, false);
+      renderRaftSchema();
+      updateComputationAndViews();
+    }
+
+    /* =========================================================================
+       5. GESTION DU CLIC LIBRE SUR LE RADIER (TRANSFORMATION EXACTE DES COORDONNÉES)
+       ========================================================================= */
+    function getRaftCoordsFromEvent(evt) {
+      const svg = document.getElementById('raftSvg');
+      const viewport = document.getElementById('raftViewport');
+      const pt = svg.createSVGPoint();
+      pt.x = evt.clientX;
+      pt.y = evt.clientY;
+      const svgP = pt.matrixTransform(viewport.getScreenCTM().inverse());
+
+      // Échelle géométrique : 18 px par mètre.
+      // Largeur 15 m = 270 px. Longueur 20 m = 360 px.
+      let x_m = svgP.x / 18.0;
+      let y_m = (360.0 - svgP.y) / 18.0;
+
+      // Clamping aux limites physiques du radier [0, 15] x [0, 20]
+      x_m = Math.max(0.0, Math.min(15.0, x_m));
+      y_m = Math.max(0.0, Math.min(20.0, y_m));
+
+      return {
+        x: Math.round(x_m * 100) / 100,
+        y: Math.round(y_m * 100) / 100,
+        svgX: svgP.x,
+        svgY: svgP.y
+      };
+    }
+
+    function handleRaftMouseMove(evt) {
+      const coords = getRaftCoordsFromEvent(evt);
+      const crosshair = document.getElementById('hoverCrosshair');
+
+      crosshair.style.display = 'block';
+      crosshair.setAttribute('transform', `translate(${coords.x * 18.0}, ${(20.0 - coords.y) * 18.0})`);
+    }
+
+    function handleRaftClick(evt) {
+      const coords = getRaftCoordsFromEvent(evt);
+
+      // Si les 3 points étaient déjà tracés et qu'on clique librement sur le radier,
+      // on démarre une nouvelle coupe à partir du Point 1 (1 -> 2 -> 3)
+      if (appState.placedCount === 3 && !appState.manualTargetSelected) {
+        appState.customPoints = [
+          { x: coords.x, y: coords.y, name: 'Point 1' },
+          null,
+          null
+        ];
+        appState.placedCount = 1;
+        const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+        setVal('inputX1', coords.x.toFixed(2));
+        setVal('inputY1', coords.y.toFixed(2));
+        setVal('inputX2', ''); setVal('inputY2', '');
+        setVal('inputX3', ''); setVal('inputY3', '');
+
+        setActiveTargetCard(1, false);
+        renderRaftSchema();
+        updateComputationAndViews();
+        return;
+      }
+
+      const idx = appState.activePointIndex;
+
+      // Mise à jour du point ciblé
+      appState.customPoints[idx] = {
+        x: coords.x,
+        y: coords.y,
+        name: `Point ${idx + 1}`
+      };
+      appState.placedCount = Math.max(appState.placedCount, idx + 1);
+
+      // Synchronisation des inputs (si présents)
+      const ex = document.getElementById(`inputX${idx + 1}`), ey = document.getElementById(`inputY${idx + 1}`);
+      if (ex) ex.value = coords.x.toFixed(2);
+      if (ey) ey.value = coords.y.toFixed(2);
+
+      // Passage automatique au point suivant (1 -> 2 -> 3)
+      const nextIdx = (idx + 1) % 3;
+      setActiveTargetCard(nextIdx, false);
+
+      renderRaftSchema();
+      updateComputationAndViews();
+    }
+
+    /* =========================================================================
+       6. RENDU DU SCHÉMA DU RADIER (FLÈCHE SUR PLAN D'APPUI — MODÈLE 2)
+       ========================================================================= */
+    function renderRaftSchema() {
+      const model = LOADS[appState.modelKey];
+      const cellsGroup = document.getElementById('cellsGroup');
+      const interfacesGroup = document.getElementById('interfacesGroup');
+      const cutLineGroup = document.getElementById('cutLineGroup');
+      const columnsGroup = document.getElementById('columnsGroup');
+      const customPinsGroup = document.getElementById('customPinsGroup');
+
+      cellsGroup.innerHTML = '';
+      if (interfacesGroup) interfacesGroup.innerHTML = '';
+      cutLineGroup.innerHTML = '';
+      columnsGroup.innerHTML = '';
+      customPinsGroup.innerHTML = '';
+
+      const scale = 18.0;
+      const toSvgX = x => x * scale;
+      const toSvgY = y => (20.0 - y) * scale;
+      const maxPressure = 100.0;
+
+      // 1. Rendu des 9 mailles tributaires avec pressions
+      for (const [cellKey, cell] of Object.entries(CELLS)) {
+        const P = model.loads[cellKey] || 0.0;
+        const q = P / cell.area;
+        const isTraction = (model.tractions && model.tractions[cellKey] !== undefined);
+
+        const x = toSvgX(cell.x0);
+        const y = toSvgY(cell.y1);
+        const w = (cell.x1 - cell.x0) * scale;
+        const h = (cell.y1 - cell.y0) * scale;
+
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', x);
+        rect.setAttribute('y', y);
+        rect.setAttribute('width', w);
+        rect.setAttribute('height', h);
+        rect.setAttribute('stroke', '#57534e');
+        rect.setAttribute('stroke-width', '1.4');
+        rect.classList.add('cell-rect');
+
+        if (isTraction) {
+          rect.setAttribute('fill', 'url(#hatchTraction)');
+        } else {
+          rect.setAttribute('fill', getPressureColor(q, maxPressure));
+        }
+
+        cellsGroup.appendChild(rect);
+
+        // Nom de la maille
+        const textCell = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        textCell.setAttribute('x', x + w / 2);
+        textCell.setAttribute('y', y + 16);
+        textCell.setAttribute('font-size', '11');
+        textCell.setAttribute('font-weight', '700');
+        textCell.setAttribute('text-anchor', 'middle');
+        textCell.setAttribute('fill', '#1c1917');
+        textCell.textContent = cellKey;
+        cellsGroup.appendChild(textCell);
+
+        if (isTraction) {
+          const textTraction = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          textTraction.setAttribute('x', x + w / 2);
+          textTraction.setAttribute('y', y + h - 12);
+          textTraction.setAttribute('font-size', '9.5');
+          textTraction.setAttribute('font-weight', '700');
+          textTraction.setAttribute('text-anchor', 'middle');
+          textTraction.setAttribute('fill', '#b91c1c');
+          textTraction.textContent = 'Traction';
+          cellsGroup.appendChild(textTraction);
+        }
+
+        // Symbole Modèle 2 : Flèche sur Plan d'Appui aux axes
+        const colX = toSvgX(cell.cx);
+        const colY = toSvgY(cell.cy);
+
+        const arrowGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        arrowGroup.setAttribute('transform', `translate(${colX}, ${colY})`);
+
+        const shaft = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        shaft.setAttribute('x1', '0');
+        shaft.setAttribute('y1', '-10');
+        shaft.setAttribute('x2', '0');
+        shaft.setAttribute('y2', '4');
+        shaft.setAttribute('stroke', '#1c1917');
+        shaft.setAttribute('stroke-width', '1.7');
+        shaft.setAttribute('stroke-linecap', 'round');
+        arrowGroup.appendChild(shaft);
+
+        const tip = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        tip.setAttribute('points', '0,9 -4.2,2.5 4.2,2.5');
+        tip.setAttribute('fill', '#1c1917');
+        arrowGroup.appendChild(tip);
+
+        const baseLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        baseLine.setAttribute('x1', '-8');
+        baseLine.setAttribute('y1', '10.5');
+        baseLine.setAttribute('x2', '8');
+        baseLine.setAttribute('y2', '10.5');
+        baseLine.setAttribute('stroke', '#1c1917');
+        baseLine.setAttribute('stroke-width', '1.8');
+        baseLine.setAttribute('stroke-linecap', 'round');
+        arrowGroup.appendChild(baseLine);
+
+        columnsGroup.appendChild(arrowGroup);
+
+        // Charge P au-dessus de la flèche
+        const textP = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        textP.setAttribute('x', colX);
+        textP.setAttribute('y', colY - 13);
+        textP.setAttribute('font-size', '9.5');
+        textP.setAttribute('font-weight', '700');
+        textP.setAttribute('text-anchor', 'middle');
+        textP.setAttribute('fill', '#1c1917');
+        const loadVal = isTraction ? `${model.tractions[cellKey]} kN` : `${P} kN`;
+        textP.textContent = loadVal;
+        columnsGroup.appendChild(textP);
+      }
+
+      // 1b. Rendu des 12 frontières inter-mailles (risque rupture effort tranchant EC2)
+      if (interfacesGroup && appState.showShearEdges) {
+        const shearRows = computeInterfaceShearRows(appState.modelKey, appState.thickness);
+        shearRows.forEach(r => {
+          let strokeCol = '#16a34a', strokeW = '2.2';
+          if (r.ratio > 1.0) { strokeCol = '#dc2626'; strokeW = '4.8'; }
+          else if (r.ratio > 0.75) { strokeCol = '#d97706'; strokeW = '3.5'; }
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', toSvgX(r.x1));
+          line.setAttribute('y1', toSvgY(r.y1));
+          line.setAttribute('x2', toSvgX(r.x2));
+          line.setAttribute('y2', toSvgY(r.y2));
+          line.setAttribute('stroke', strokeCol);
+          line.setAttribute('stroke-width', strokeW);
+          line.setAttribute('stroke-linecap', 'round');
+          if (r.ratio > 1.0) line.setAttribute('stroke-dasharray', '6,3');
+          const tip = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+          tip.textContent = `${r.id} | Δq=${r.dq.toFixed(1)} kPa | Δs_curv=${r.dsCurv.toFixed(2)} mm | V_Ed=${r.Ved.toFixed(1)} kN/m (Ratio EC2=${r.ratio.toFixed(2)})`;
+          line.appendChild(tip);
+          interfacesGroup.appendChild(line);
+        });
+      }
+
+      // Récupération uniquement des points déjà placés (0, 1, 2 ou 3)
+      const activePts = appState.customPoints.slice(0, appState.placedCount).filter(Boolean);
+
+      // 2. Ligne de liaison fine et noire entre les points placés
+      if (activePts.length >= 2) {
+        const polylinePoints = activePts.map(p => `${toSvgX(p.x)},${toSvgY(p.y)}`).join(' ');
+
+        const cutPath = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+        cutPath.setAttribute('points', polylinePoints);
+        cutPath.setAttribute('stroke', '#000000');
+        cutPath.setAttribute('stroke-width', '1.2');
+        cutPath.setAttribute('stroke-dasharray', '5,3');
+        cutPath.setAttribute('fill', 'none');
+        cutLineGroup.appendChild(cutPath);
+      }
+
+      // 3. Marqueurs numérotés uniquement sur les points placés
+      activePts.forEach((p, idx) => {
+        const px = toSvgX(p.x);
+        const py = toSvgY(p.y);
+        const isCurrentTarget = (idx === appState.activePointIndex);
+
+        const gPin = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+
+        if (isCurrentTarget) {
+          const aura = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          aura.setAttribute('cx', px);
+          aura.setAttribute('cy', py);
+          aura.setAttribute('r', '14');
+          aura.setAttribute('fill', 'rgba(180, 83, 9, 0.22)');
+          gPin.appendChild(aura);
+        }
+
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', px);
+        circle.setAttribute('cy', py);
+        circle.setAttribute('r', '9');
+        circle.setAttribute('fill', idx === 0 ? '#1c1917' : (idx === 1 ? '#b45309' : '#78350f'));
+        circle.setAttribute('stroke', '#ffffff');
+        circle.setAttribute('stroke-width', '2');
+        gPin.appendChild(circle);
+
+        const numText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        numText.setAttribute('x', px);
+        numText.setAttribute('y', py + 3.5);
+        numText.setAttribute('font-size', '10.5');
+        numText.setAttribute('font-weight', 'bold');
+        numText.setAttribute('fill', '#ffffff');
+        numText.setAttribute('text-anchor', 'middle');
+        numText.textContent = (idx + 1).toString();
+        gPin.appendChild(numText);
+
+        const titleTag = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+        titleTag.textContent = `Point ${idx + 1} : X = ${p.x.toFixed(2)} m, Y = ${p.y.toFixed(2)} m`;
+        gPin.appendChild(titleTag);
+
+        customPinsGroup.appendChild(gPin);
+      });
+    }
+
+    function getPressureColor(q, maxQ) {
+      if (q <= 0) return '#ffffff';
+      const ratio = Math.min(1.0, q / maxQ);
+      if (ratio < 0.35) return '#f0fdf4';
+      if (ratio < 0.65) return '#fef9c3';
+      if (ratio < 0.85) return '#fed7aa';
+      return '#fca5a5';
+    }
+
+    /* =========================================================================
+       7. GRAPHE DE CUVETTE ANALYTIQUE (Avec mention P1 / P2 / P3 à côté des valeurs)
+       ========================================================================= */
+    function drawSettlementGraph() {
+      const svg = document.getElementById('curveSvg');
+      svg.innerHTML = '';
+
+      const width = 850;
+      const height = 580;
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+
+      // Marges latérales ajustées pour maximiser la largeur du tracé tout en gardant P1 / P3 lisibles
+      const margin = { top: 75, right: 95, bottom: 60, left: 95 };
+      const plotW = width - margin.left - margin.right;
+      const plotH = height - margin.top - margin.bottom;
+
+      const activePts = appState.customPoints.slice(0, appState.placedCount).filter(Boolean);
+      const count = activePts.length;
+
+      let cutPoints = [];
+      let totalDist = 0.01;
+      let d12 = 0;
+      let d23 = 0;
+      let maxSettlementAlongCut = -Infinity;
+      let minSettlementAlongCut = Infinity;
+      let maxSettlementDist = 0;
+      const pathPoints = [];
+      const pathPointsFlx = [];
+      const pathPointsRgd = [];
+      const pathPointsD40 = [];
+      const pathPointsD60 = [];
+      const pathPointsD80 = [];
+
+      if (count === 1) {
+        const p1 = activePts[0];
+        const s1 = calculateRealSettlement(appState.modelKey, p1.x, p1.y, appState.thickness);
+        cutPoints = [
+          {
+            ptLabel: 'P1',
+            name: `0 (Pt 1: ${p1.x.toFixed(1)}; ${p1.y.toFixed(1)})`,
+            x: p1.x, y: p1.y, dist: 0.0,
+            s: s1
+          }
+        ];
+        maxSettlementAlongCut = s1;
+        maxSettlementDist = 0.0;
+      } else if (count >= 2) {
+        const p1 = activePts[0];
+        const p2 = activePts[1];
+        d12 = Math.sqrt((p2.x - p1.x) ** 2 + (p2.y - p1.y) ** 2);
+
+        if (count === 2) {
+          totalDist = Math.max(0.01, d12);
+          cutPoints = [
+            {
+              ptLabel: 'P1',
+              name: `0 (Pt 1: ${p1.x.toFixed(1)}; ${p1.y.toFixed(1)})`,
+              x: p1.x, y: p1.y, dist: 0.0,
+              s: calculateRealSettlement(appState.modelKey, p1.x, p1.y, appState.thickness)
+            },
+            {
+              ptLabel: 'P2',
+              name: `${d12.toFixed(1)} m (Pt 2: ${p2.x.toFixed(1)}; ${p2.y.toFixed(1)})`,
+              x: p2.x, y: p2.y, dist: d12,
+              s: calculateRealSettlement(appState.modelKey, p2.x, p2.y, appState.thickness)
+            }
+          ];
+        } else {
+          const p3 = activePts[2];
+          d23 = Math.sqrt((p3.x - p2.x) ** 2 + (p3.y - p2.y) ** 2);
+          totalDist = Math.max(0.01, d12 + d23);
+          cutPoints = [
+            {
+              ptLabel: 'P1',
+              name: `0 (Pt 1: ${p1.x.toFixed(1)}; ${p1.y.toFixed(1)})`,
+              x: p1.x, y: p1.y, dist: 0.0,
+              s: calculateRealSettlement(appState.modelKey, p1.x, p1.y, appState.thickness)
+            },
+            {
+              ptLabel: 'P2',
+              name: `${d12.toFixed(1)} m (Pt 2: ${p2.x.toFixed(1)}; ${p2.y.toFixed(1)})`,
+              x: p2.x, y: p2.y, dist: d12,
+              s: calculateRealSettlement(appState.modelKey, p2.x, p2.y, appState.thickness)
+            },
+            {
+              ptLabel: 'P3',
+              name: `${totalDist.toFixed(1)} m (Pt 3: ${p3.x.toFixed(1)}; ${p3.y.toFixed(1)})`,
+              x: p3.x, y: p3.y, dist: totalDist,
+              s: calculateRealSettlement(appState.modelKey, p3.x, p3.y, appState.thickness)
+            }
+          ];
+        }
+
+        // Échantillonnage fin (120 points) uniquement entre les points placés (1->2 ou 1->2->3)
+        const numSamples = 120;
+        for (let i = 0; i <= numSamples; i++) {
+          const t = i / numSamples;
+          const curDist = t * totalDist;
+          let curX, curY;
+
+          if (count === 2 || curDist <= d12) {
+            const segT = d12 > 0 ? curDist / d12 : 0;
+            curX = p1.x + segT * (p2.x - p1.x);
+            curY = p1.y + segT * (p2.y - p1.y);
+          } else {
+            const p3 = activePts[2];
+            const segT = d23 > 0 ? (curDist - d12) / d23 : 0;
+            curX = p2.x + segT * (p3.x - p2.x);
+            curY = p2.y + segT * (p3.y - p2.y);
+          }
+
+          const sVal = calculateRealSettlement(appState.modelKey, curX, curY, appState.thickness);
+          if (sVal > maxSettlementAlongCut) {
+            maxSettlementAlongCut = sVal;
+            maxSettlementDist = curDist;
+          }
+          if (sVal < minSettlementAlongCut) minSettlementAlongCut = sVal;
+
+          pathPoints.push({ dist: curDist, s: sVal, x: curX, y: curY });
+
+          if (appState.showComparison) {
+            const sFlx = calculateFlexibleSettlement(appState.modelKey, curX, curY);
+            const sRgd = getRigidSettlement(appState.modelKey, curX, curY);
+            const s40 = calculateRealSettlement(appState.modelKey, curX, curY, 0.40);
+            const s60 = calculateRealSettlement(appState.modelKey, curX, curY, 0.60);
+            const s80 = calculateRealSettlement(appState.modelKey, curX, curY, 0.80);
+            if (sFlx > maxSettlementAlongCut) { maxSettlementAlongCut = sFlx; maxSettlementDist = curDist; }
+            if (sRgd > maxSettlementAlongCut) { maxSettlementAlongCut = sRgd; maxSettlementDist = curDist; }
+            minSettlementAlongCut = Math.min(minSettlementAlongCut, sFlx, sRgd, s40, s60, s80);
+            pathPointsFlx.push({ dist: curDist, s: sFlx });
+            pathPointsRgd.push({ dist: curDist, s: sRgd });
+            pathPointsD40.push({ dist: curDist, s: s40 });
+            pathPointsD60.push({ dist: curDist, s: s60 });
+            pathPointsD80.push({ dist: curDist, s: s80 });
+          }
+        }
+      }
+
+      // Échelle des tassements vers le bas (0->max par défaut, ou zoomée sur la bande active)
+      const maxValGlobal = count > 0 ? Math.max(maxSettlementAlongCut, 25.0) : 30.0;
+      const minValGlobal = (count >= 2 && isFinite(minSettlementAlongCut)) ? minSettlementAlongCut : 0.0;
+      const sMinAxis = (appState.zoomY && count >= 2) ? Math.max(0.0, Math.floor((minValGlobal - 1.5) / 2.0) * 2.0) : 0.0;
+      const sMaxAxis = (appState.zoomY && count >= 2)
+        ? Math.ceil((maxSettlementAlongCut + 1.5) / 2.0) * 2.0
+        : Math.ceil((maxValGlobal + 4.0) / 5.0) * 5.0;
+
+      const scaleX = dist => (count <= 1 ? margin.left : margin.left + (dist / totalDist) * plotW);
+      const scaleS = sVal => margin.top + ((sVal - sMinAxis) / Math.max(1.0, sMaxAxis - sMinAxis)) * plotH;
+
+      // -------------------------------------------------------------
+      // 1. Grille fine en pointillés
+      // -------------------------------------------------------------
+      const gridG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      gridG.setAttribute('stroke', '#d6d3d1');
+      gridG.setAttribute('stroke-width', '1');
+      gridG.setAttribute('stroke-dasharray', '3,3');
+
+      const sSpan = sMaxAxis - sMinAxis;
+      const sStep = appState.zoomY ? (sSpan <= 10 ? 1 : 2) : 10;
+      for (let sVal = sMinAxis + sStep; sVal <= sMaxAxis - sStep * 0.4; sVal += sStep) {
+        const yPos = scaleS(sVal);
+        const gLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        gLine.setAttribute('x1', margin.left);
+        gLine.setAttribute('y1', yPos);
+        gLine.setAttribute('x2', margin.left + plotW + 15);
+        gLine.setAttribute('y2', yPos);
+        gridG.appendChild(gLine);
+      }
+
+      cutPoints.forEach(p => {
+        const xPos = scaleX(p.dist);
+        const gLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        gLine.setAttribute('x1', xPos);
+        gLine.setAttribute('y1', margin.top);
+        gLine.setAttribute('x2', xPos);
+        gLine.setAttribute('y2', margin.top + plotH);
+        gridG.appendChild(gLine);
+      });
+      svg.appendChild(gridG);
+
+      // -------------------------------------------------------------
+      // 2. Axes principaux avec flèches (trait fin noir)
+      // -------------------------------------------------------------
+      const axesG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      axesG.setAttribute('stroke', '#000000');
+      axesG.setAttribute('stroke-width', '1.2');
+
+      // Axe horizontal en haut
+      const xAxis = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      xAxis.setAttribute('x1', margin.left - 20);
+      xAxis.setAttribute('y1', margin.top);
+      xAxis.setAttribute('x2', margin.left + plotW + 30);
+      xAxis.setAttribute('y2', margin.top);
+      axesG.appendChild(xAxis);
+
+      const arrowX = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const arrowXPos = margin.left + plotW + 30;
+      arrowX.setAttribute('d', `M ${arrowXPos - 8} ${margin.top - 4} L ${arrowXPos} ${margin.top} L ${arrowXPos - 8} ${margin.top + 4}`);
+      arrowX.setAttribute('fill', 'none');
+      axesG.appendChild(arrowX);
+
+      // Axe S vertical orienté vers le bas (démarre exactement à margin.top, sans couper les libellés au-dessus)
+      const sAxis = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      sAxis.setAttribute('x1', margin.left);
+      sAxis.setAttribute('y1', margin.top);
+      sAxis.setAttribute('x2', margin.left);
+      sAxis.setAttribute('y2', margin.top + plotH + 25);
+      axesG.appendChild(sAxis);
+
+      const arrowS = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const arrowSPos = margin.top + plotH + 25;
+      arrowS.setAttribute('d', `M ${margin.left - 4} ${arrowSPos - 8} L ${margin.left} ${arrowSPos} L ${margin.left + 4} ${arrowSPos - 8}`);
+      arrowS.setAttribute('fill', 'none');
+      axesG.appendChild(arrowS);
+      svg.appendChild(axesG);
+
+      // -------------------------------------------------------------
+      // 3. Libellés des axes et Titre officiel
+      // -------------------------------------------------------------
+      const labelsG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      labelsG.setAttribute('fill', '#000000');
+      labelsG.setAttribute('font-family', 'Georgia, "Times New Roman", Times, serif');
+
+      // Titre supprimé à la demande de l'utilisateur
+
+      // Libellé axe horizontal
+      const xLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      xLabel.setAttribute('x', margin.left + plotW + 40);
+      xLabel.setAttribute('y', margin.top + 5);
+      xLabel.setAttribute('font-size', '13.5');
+      xLabel.setAttribute('font-style', 'italic');
+      xLabel.textContent = 'x (m)';
+      labelsG.appendChild(xLabel);
+
+      // Libellé axe vertical
+      const sLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      sLabel.setAttribute('x', margin.left);
+      sLabel.setAttribute('y', margin.top + plotH + 46);
+      sLabel.setAttribute('font-size', '13.5');
+      sLabel.setAttribute('text-anchor', 'middle');
+      sLabel.textContent = 'Tassement s (mm)';
+      labelsG.appendChild(sLabel);
+
+      // Graduations sur l'axe vertical avec anti-collision stricte
+      const startPtS = (cutPoints && cutPoints[0]) ? cutPoints[0].s : -999;
+      for (let sVal = sMinAxis + sStep; sVal <= sMaxAxis - sStep * 0.4; sVal += sStep) {
+        const yPos = scaleS(sVal);
+
+        const tLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        tLine.setAttribute('x1', margin.left - 5);
+        tLine.setAttribute('y1', yPos);
+        tLine.setAttribute('x2', margin.left);
+        tLine.setAttribute('y2', yPos);
+        tLine.setAttribute('stroke', '#000000');
+        tLine.setAttribute('stroke-width', '1.1');
+        labelsG.appendChild(tLine);
+
+        const yStartPt = scaleS(startPtS);
+        if (count > 0 && (Math.abs(yPos - yStartPt) < 22 || Math.abs(sVal - startPtS) < 2.2)) {
+          continue;
+        }
+
+        const tickVal = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        tickVal.setAttribute('x', margin.left - 12);
+        tickVal.setAttribute('y', yPos + 4);
+        tickVal.setAttribute('font-size', '13');
+        tickVal.setAttribute('text-anchor', 'end');
+        tickVal.textContent = sVal.toString();
+        labelsG.appendChild(tickVal);
+      }
+
+      // Repères nommés en haut sur l'axe horizontal (espacés verticalement vers le haut)
+      cutPoints.forEach(p => {
+        const xPos = scaleX(p.dist);
+        const nameEl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        nameEl.setAttribute('x', xPos);
+        nameEl.setAttribute('y', margin.top - 16);
+        nameEl.setAttribute('font-size', '13');
+        nameEl.setAttribute('font-weight', '500');
+        nameEl.setAttribute('text-anchor', 'middle');
+        nameEl.textContent = p.name;
+        labelsG.appendChild(nameEl);
+
+        const tLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        tLine.setAttribute('x1', xPos);
+        tLine.setAttribute('y1', margin.top - 5);
+        tLine.setAttribute('x2', xPos);
+        tLine.setAttribute('y2', margin.top);
+        tLine.setAttribute('stroke', '#000000');
+        tLine.setAttribute('stroke-width', '1.1');
+        labelsG.appendChild(tLine);
+      });
+      svg.appendChild(labelsG);
+
+      // Si aucun point placé, afficher une invite discrète
+      if (count === 0) {
+        const hintEl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        hintEl.setAttribute('x', margin.left + plotW / 2);
+        hintEl.setAttribute('y', margin.top + plotH / 2 + 10);
+        hintEl.setAttribute('text-anchor', 'middle');
+        hintEl.setAttribute('font-family', 'Inter, sans-serif');
+        hintEl.setAttribute('font-size', '13.5');
+        hintEl.setAttribute('fill', '#57534e');
+        hintEl.textContent = 'Cliquez sur le radier à gauche pour placer le Point 1 et afficher son tassement.';
+        svg.appendChild(hintEl);
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 4. Tracé de l'enveloppe (Souple / Rigide) + 3 épaisseurs (0.40, 0.60, 0.80 m)
+      // -------------------------------------------------------------
+      if (appState.showComparison && count >= 2) {
+        // Zone ombrée de l'enveloppe Souple <-> Rigide
+        const envPts = [
+          ...pathPointsFlx.map(p => `${scaleX(p.dist).toFixed(2)},${scaleS(p.s).toFixed(2)}`),
+          ...pathPointsRgd.slice().reverse().map(p => `${scaleX(p.dist).toFixed(2)},${scaleS(p.s).toFixed(2)}`)
+        ].join(' ');
+        const envPoly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        envPoly.setAttribute('points', envPts);
+        envPoly.setAttribute('fill', 'rgba(180, 83, 9, 0.08)');
+        envPoly.setAttribute('stroke', 'none');
+        svg.appendChild(envPoly);
+
+        const dFlx = buildSvgPath(pathPointsFlx.map(p => ({ x: scaleX(p.dist), y: scaleS(p.s) })));
+        const pathFlxEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        pathFlxEl.setAttribute('d', dFlx);
+        pathFlxEl.setAttribute('stroke', '#78716c');
+        pathFlxEl.setAttribute('stroke-width', '1.4');
+        pathFlxEl.setAttribute('stroke-dasharray', '5,4');
+        pathFlxEl.setAttribute('fill', 'none');
+        svg.appendChild(pathFlxEl);
+
+        const dRgd = buildSvgPath(pathPointsRgd.map(p => ({ x: scaleX(p.dist), y: scaleS(p.s) })));
+        const pathRgdEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        pathRgdEl.setAttribute('d', dRgd);
+        pathRgdEl.setAttribute('stroke', '#b45309');
+        pathRgdEl.setAttribute('stroke-width', '1.4');
+        pathRgdEl.setAttribute('stroke-dasharray', '8,3,2,3');
+        pathRgdEl.setAttribute('fill', 'none');
+        svg.appendChild(pathRgdEl);
+
+        // Les 3 épaisseurs en couleurs distinctes
+        const thickCurves = [
+          { pts: pathPointsD40, color: '#2563eb', dVal: 0.40, label: 'd = 0,40 m' },
+          { pts: pathPointsD60, color: '#059669', dVal: 0.60, label: 'd = 0,60 m' },
+          { pts: pathPointsD80, color: '#7c3aed', dVal: 0.80, label: 'd = 0,80 m' }
+        ];
+        thickCurves.forEach(tc => {
+          const pathD = buildSvgPath(tc.pts.map(p => ({ x: scaleX(p.dist), y: scaleS(p.s) })));
+          const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          el.setAttribute('d', pathD);
+          el.setAttribute('stroke', tc.color);
+          el.setAttribute('stroke-width', Math.abs(appState.thickness - tc.dVal) < 0.01 ? '2.5' : '1.7');
+          el.setAttribute('fill', 'none');
+          svg.appendChild(el);
+        });
+
+        // Légende compacte en haut du graphe
+        const legItems = [
+          { label: 'Souple (d=0)', color: '#78716c', dash: '5,3' },
+          { label: 'd = 0,40 m', color: '#2563eb', dash: '' },
+          { label: 'd = 0,60 m', color: '#059669', dash: '' },
+          { label: 'd = 0,80 m', color: '#7c3aed', dash: '' },
+          { label: 'Rigide', color: '#b45309', dash: '7,3,2,3' }
+        ];
+        legItems.forEach((li, idx) => {
+          const lx = margin.left + idx * 122;
+          const ly = 22;
+          const lLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          lLine.setAttribute('x1', lx); lLine.setAttribute('y1', ly);
+          lLine.setAttribute('x2', lx + 20); lLine.setAttribute('y2', ly);
+          lLine.setAttribute('stroke', li.color); lLine.setAttribute('stroke-width', '2.2');
+          if (li.dash) lLine.setAttribute('stroke-dasharray', li.dash);
+          svg.appendChild(lLine);
+          const lTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          lTxt.setAttribute('x', lx + 24); lTxt.setAttribute('y', ly + 3.5);
+          lTxt.setAttribute('font-size', '10.5'); lTxt.setAttribute('font-weight', '700');
+          lTxt.setAttribute('fill', '#1c1917');
+          lTxt.textContent = li.label;
+          svg.appendChild(lTxt);
+        });
+      }
+
+      // -------------------------------------------------------------
+      // 5. Tracé de la courbe sélectionnée (si >= 2 points et hors mode 3 épaisseurs déjà tracé)
+      // -------------------------------------------------------------
+      if (count >= 2 && (!appState.showComparison || appState.thickness <= 0 || appState.thickness >= 100)) {
+        const dMain = buildSvgPath(pathPoints.map(p => ({ x: scaleX(p.dist), y: scaleS(p.s) })));
+        const pathMainEl = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        pathMainEl.setAttribute('d', dMain);
+        pathMainEl.setAttribute('stroke', '#000000');
+        pathMainEl.setAttribute('stroke-width', '1.8');
+        pathMainEl.setAttribute('stroke-linecap', 'round');
+        pathMainEl.setAttribute('fill', 'none');
+        svg.appendChild(pathMainEl);
+      }
+
+      // -------------------------------------------------------------
+      // 6. Points pleins et annotations numériques avec mention P1 / P2 / P3
+      // -------------------------------------------------------------
+      const displayPoints = cutPoints.map(p => ({
+        ...p,
+        isMax: false,
+        isExtraPeak: false
+      }));
+
+      if (count === 1) {
+        displayPoints[0].isMax = true;
+      } else {
+        displayPoints.forEach(p => {
+          if (p.s > maxSettlementAlongCut) {
+            maxSettlementAlongCut = p.s;
+            maxSettlementDist = p.dist;
+          }
+        });
+
+        let matchedPeakPoint = null;
+        displayPoints.forEach(p => {
+          const dxPx = Math.abs(scaleX(p.dist) - scaleX(maxSettlementDist));
+          const dsVal = Math.abs(p.s - maxSettlementAlongCut);
+          if (dxPx < 55 || dsVal < 0.25) {
+            if (!matchedPeakPoint || dsVal < Math.abs(matchedPeakPoint.s - maxSettlementAlongCut)) {
+              matchedPeakPoint = p;
+            }
+          }
+        });
+
+        if (matchedPeakPoint) {
+          matchedPeakPoint.isMax = true;
+          matchedPeakPoint.s = Math.max(matchedPeakPoint.s, maxSettlementAlongCut);
+        } else if (maxSettlementDist > 0.4 && maxSettlementDist < totalDist - 0.4) {
+          displayPoints.push({
+            ptLabel: null,
+            name: 'Pic maximal',
+            dist: maxSettlementDist,
+            s: maxSettlementAlongCut,
+            isMax: true,
+            isExtraPeak: true
+          });
+        }
+      }
+
+      displayPoints.sort((a, b) => a.dist - b.dist);
+
+      displayPoints.forEach(p => {
+        p.ptX = scaleX(p.dist);
+        p.ptY = scaleS(p.s);
+      });
+
+      displayPoints.forEach((p, idx) => {
+        // Cercle plein noir proportionné au trait fin
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('cx', p.ptX);
+        dot.setAttribute('cy', p.ptY);
+        dot.setAttribute('r', p.isMax ? '4.5' : '3.8');
+        dot.setAttribute('fill', '#000000');
+        svg.appendChild(dot);
+
+        // Texte de la valeur avec préfixe P1 / P2 / P3
+        const valText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        valText.setAttribute('font-family', 'Georgia, "Times New Roman", Times, serif');
+        valText.setAttribute('font-size', p.isMax ? '15.5' : '14.5');
+        valText.setAttribute('font-weight', p.isMax ? 'bold' : '600');
+        valText.setAttribute('fill', '#000000');
+
+        const numStr = p.isMax ? `${p.s.toFixed(1).replace('.', ',')} mm` : p.s.toFixed(1).replace('.', ',');
+        const textVal = p.ptLabel ? `${p.ptLabel} : ${numStr}` : numStr;
+        valText.textContent = textVal;
+
+        if (count === 1 || p.dist <= 0.1) {
+          valText.setAttribute('x', p.ptX - 12);
+          valText.setAttribute('y', p.ptY + 5);
+          valText.setAttribute('text-anchor', 'end');
+        } else if (p.dist >= totalDist - 0.1) {
+          valText.setAttribute('x', p.ptX + 12);
+          valText.setAttribute('y', p.ptY + 5);
+          valText.setAttribute('text-anchor', 'start');
+        } else {
+          const prev = idx > 0 ? displayPoints[idx - 1] : null;
+          const next = idx < displayPoints.length - 1 ? displayPoints[idx + 1] : null;
+
+          const distPrevX = prev ? (p.ptX - prev.ptX) : 999;
+          const distNextX = next ? (next.ptX - p.ptX) : 999;
+
+          if (distPrevX < 75) {
+            valText.setAttribute('x', p.ptX);
+            valText.setAttribute('y', p.ptY + 36);
+            valText.setAttribute('text-anchor', 'middle');
+          } else if (distNextX < 75 && !p.isMax) {
+            valText.setAttribute('x', p.ptX);
+            valText.setAttribute('y', p.ptY - 14);
+            valText.setAttribute('text-anchor', 'middle');
+          } else {
+            valText.setAttribute('x', p.ptX);
+            valText.setAttribute('y', p.ptY + 22);
+            valText.setAttribute('text-anchor', 'middle');
+          }
+        }
+
+        svg.appendChild(valText);
+      });
+    }
+
+    function buildSvgPath(points) {
+      if (points.length === 0) return '';
+      let d = `M ${points[0].x.toFixed(2)} ${points[0].y.toFixed(2)}`;
+      for (let i = 1; i < points.length; i++) {
+        d += ` L ${points[i].x.toFixed(2)} ${points[i].y.toFixed(2)}`;
+      }
+      return d;
+    }
+
+    /* =========================================================================
+       8. CALCULS GÉOTECHNIQUES & TRACÉ DU GRAPHE
+       ========================================================================= */
+    function drawShearRuptureGraph() {
+      const svg = document.getElementById('curveSvg');
+      svg.innerHTML = '';
+      const width = 850, height = 580;
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      const rows = computeInterfaceShearRows(appState.modelKey, appState.thickness);
+      const cap = ec2ShearCapacity(appState.thickness);
+      const margin = { top: 62, right: 35, bottom: 75, left: 72 };
+      const plotW = width - margin.left - margin.right;
+      const plotH = height - margin.top - margin.bottom;
+
+      const title = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      title.setAttribute('x', width / 2); title.setAttribute('y', 30);
+      title.setAttribute('text-anchor', 'middle'); title.setAttribute('font-size', '15');
+      title.setAttribute('font-weight', '700'); title.setAttribute('fill', '#1c1917');
+      const dLbl = appState.thickness <= 0 ? 'Souple (d=0)' : (appState.thickness >= 100 ? 'Rigide' : `d = ${appState.thickness.toFixed(2)} m`);
+      title.innerHTML = `Effort Tranchant Inter-Mailles <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">V</tspan><tspan font-family="Georgia, 'Times New Roman', serif" dy="3.5" font-size="10.5">Ed</tspan><tspan dy="-3.5"> vs Seuil EC2 </tspan><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">V</tspan><tspan font-family="Georgia, 'Times New Roman', serif" dy="3.5" font-size="10.5">Rd,c</tspan><tspan dy="-3.5"> — ${appState.modelKey} (${dLbl})</tspan>`;
+      svg.appendChild(title);
+
+      const maxV = Math.max(cap.V_rdc * 1.25, ...rows.map(r => r.Ved), 50);
+      const barW = plotW / rows.length;
+
+      rows.forEach((r, i) => {
+        const bx = margin.left + i * barW + barW * 0.16;
+        const bw = barW * 0.68;
+        const bh = (r.Ved / maxV) * plotH;
+        const by = margin.top + plotH - bh;
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', bx); rect.setAttribute('y', by);
+        rect.setAttribute('width', bw); rect.setAttribute('height', Math.max(2, bh));
+        rect.setAttribute('rx', '3');
+        rect.setAttribute('fill', r.ratio > 1.0 ? '#dc2626' : (r.ratio > 0.75 ? '#d97706' : '#16a34a'));
+        svg.appendChild(rect);
+
+        const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        lbl.setAttribute('x', bx + bw / 2); lbl.setAttribute('y', margin.top + plotH + 18);
+        lbl.setAttribute('text-anchor', 'middle'); lbl.setAttribute('font-size', '10.5');
+        lbl.setAttribute('font-weight', '700'); lbl.setAttribute('fill', '#1c1917');
+        lbl.textContent = r.id;
+        svg.appendChild(lbl);
+
+        const valT = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        valT.setAttribute('x', bx + bw / 2); valT.setAttribute('y', by - 5);
+        valT.setAttribute('text-anchor', 'middle'); valT.setAttribute('font-size', '10');
+        valT.setAttribute('font-weight', '700'); valT.setAttribute('fill', r.ratio > 1.0 ? '#b91c1c' : '#1c1917');
+        valT.textContent = r.Ved.toFixed(0);
+        svg.appendChild(valT);
+      });
+
+      if (cap.V_rdc > 0) {
+        const yThr = margin.top + plotH - (cap.V_rdc / maxV) * plotH;
+        const thr = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        thr.setAttribute('x1', margin.left); thr.setAttribute('y1', yThr);
+        thr.setAttribute('x2', margin.left + plotW); thr.setAttribute('y2', yThr);
+        thr.setAttribute('stroke', '#b91c1c'); thr.setAttribute('stroke-width', '2.2');
+        thr.setAttribute('stroke-dasharray', '7,4');
+        svg.appendChild(thr);
+
+        const thrLbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        thrLbl.setAttribute('x', margin.left + plotW - 4); thrLbl.setAttribute('y', yThr - 6);
+        thrLbl.setAttribute('text-anchor', 'end'); thrLbl.setAttribute('font-size', '11');
+        thrLbl.setAttribute('font-weight', '700'); thrLbl.setAttribute('fill', '#b91c1c');
+        thrLbl.innerHTML = `Seuil rupture béton <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">V</tspan><tspan font-family="Georgia, 'Times New Roman', serif" dy="2.5" font-size="8.5">Rd,c</tspan><tspan dy="-2.5"> = ${cap.V_rdc.toFixed(1)} kN/m</tspan>`;
+        svg.appendChild(thrLbl);
+      }
+
+      const axis = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+      axis.setAttribute('points', `${margin.left},${margin.top} ${margin.left},${margin.top + plotH} ${margin.left + plotW},${margin.top + plotH}`);
+      axis.setAttribute('fill', 'none'); axis.setAttribute('stroke', '#57534e'); axis.setAttribute('stroke-width', '1.5');
+      svg.appendChild(axis);
+    }
+
+    function renderShearTable() {
+      const tbody = document.getElementById('shearTableBody');
+      const badge = document.getElementById('shearSummaryBadge');
+      if (!tbody) return;
+      const rows = computeInterfaceShearRows(appState.modelKey, appState.thickness);
+      const nRup = rows.filter(r => r.ratio > 1.0).length;
+      if (badge) {
+        if (appState.thickness <= 0 || appState.thickness >= 100) {
+          badge.textContent = 'Cas limite théorique (choisir d = 0,40 / 0,60 / 0,80 m pour vérifier EC2)';
+          badge.style.color = '#57534e';
+        } else {
+          badge.textContent = nRup > 0 ? `⚠ ${nRup}/12 frontières en RUPTURE (armatures tranchant requises)` : '✓ Toutes les frontières sous le seuil béton EC2';
+          badge.style.color = nRup > 0 ? '#dc2626' : '#16a34a';
+        }
+      }
+      tbody.innerHTML = rows.map(r => {
+        const bStr = r.beta > 1e-6 ? `1/${Math.round(1.0 / r.beta)}` : '0';
+        let statusHtml = '<span style="color:#16a34a;font-weight:700;">✓ OK</span>';
+        if (r.ratio > 1.0) statusHtml = '<span style="color:#dc2626;font-weight:700;">⚠ RUPTURE CISAILLEMENT</span>';
+        else if (r.ratio > 0.75) statusHtml = '<span style="color:#d97706;font-weight:700;">● ALERTE (&gt;75%)</span>';
+        return `<tr style="border-bottom:1px solid var(--border-color);">
+          <td style="padding:7px 10px;font-weight:700;">${r.id}</td>
+          <td style="padding:7px 10px;">${r.dq.toFixed(1)}</td>
+          <td style="padding:7px 10px;">${r.dsCurv.toFixed(2)}</td>
+          <td style="padding:7px 10px;">${bStr}</td>
+          <td style="padding:7px 10px;font-weight:700;">${r.Ved.toFixed(1)}</td>
+          <td style="padding:7px 10px;">${r.V_rdc.toFixed(1)}</td>
+          <td style="padding:7px 10px;font-weight:700;">${r.ratio.toFixed(2)}</td>
+          <td style="padding:7px 10px;">${statusHtml}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function drawRigidConvergenceGraph() {
+      const svg = document.getElementById('curveSvg');
+      svg.innerHTML = '';
+      const width = 850, height = 580;
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      const margin = { top: 55, right: 45, bottom: 70, left: 75 };
+      const plotW = width - margin.left - margin.right;
+      const plotH = height - margin.top - margin.bottom;
+
+      const dMax = 1.50;
+      const sx = d => margin.left + (d / dMax) * plotW;
+      const yMinPct = 60.0, yMaxPct = 100.0;
+      const sy = pct => margin.top + plotH - ((Math.max(yMinPct, pct) - yMinPct) / (yMaxPct - yMinPct)) * plotH;
+
+      const modelDefs = [
+        { key: 'Modèle A', color: '#2563eb', label: 'Modèle A' },
+        { key: 'Modèle B', color: '#059669', label: 'Modèle B' },
+        { key: 'Modèle C', color: '#dc2626', label: 'Modèle C' }
+      ];
+
+      const cellPts = Object.values(CELLS).map(c => ({ x: c.cx, y: c.cy }));
+      function similarityRigidPct(modelKey, d) {
+        const errs = cellPts.map(pt => {
+          const sr = getRigidSettlement(modelKey, pt.x, pt.y);
+          const sd = calculateRealSettlement(modelKey, pt.x, pt.y, d);
+          return Math.abs(sd - sr) / Math.max(1.0, Math.abs(sr));
+        });
+        const avgErr = errs.reduce((a, b) => a + b, 0) / errs.length;
+        return (1.0 - avgErr) * 100.0;
+      }
+
+      // Grille horizontale (70% -> 100%)
+      [70, 75, 80, 85, 90, 95, 100].forEach(pct => {
+        const y = sy(pct);
+        const gl = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        gl.setAttribute('x1', margin.left); gl.setAttribute('y1', y);
+        gl.setAttribute('x2', margin.left + plotW); gl.setAttribute('y2', y);
+        gl.setAttribute('stroke', pct === 90 ? '#b45309' : '#e7e5e4');
+        gl.setAttribute('stroke-width', pct === 90 ? '2' : '1');
+        gl.setAttribute('stroke-dasharray', pct === 90 ? '7,4' : '4,3');
+        svg.appendChild(gl);
+        const tl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        tl.setAttribute('x', margin.left - 10); tl.setAttribute('y', y + 4);
+        tl.setAttribute('text-anchor', 'end'); tl.setAttribute('font-size', '11');
+        tl.setAttribute('font-weight', pct === 90 ? '700' : '400');
+        tl.setAttribute('fill', pct === 90 ? '#b45309' : '#57534e');
+        tl.textContent = `${pct} %`;
+        svg.appendChild(tl);
+      });
+
+      // Libellé seuil 90 % (Diaphragme Rigide)
+      const lbl90 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      lbl90.setAttribute('x', margin.left + plotW - 6); lbl90.setAttribute('y', sy(90) - 7);
+      lbl90.setAttribute('text-anchor', 'end'); lbl90.setAttribute('font-size', '11.5');
+      lbl90.setAttribute('font-weight', '700'); lbl90.setAttribute('fill', '#b45309');
+      lbl90.textContent = 'Seuil Diaphragme Rigide = 90 %';
+      svg.appendChild(lbl90);
+
+      // Repère vertical d = 0,80 m
+      const x80 = sx(0.80);
+      const vl80 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      vl80.setAttribute('x1', x80); vl80.setAttribute('y1', margin.top);
+      vl80.setAttribute('x2', x80); vl80.setAttribute('y2', margin.top + plotH);
+      vl80.setAttribute('stroke', '#78716c'); vl80.setAttribute('stroke-width', '1.2');
+      vl80.setAttribute('stroke-dasharray', '4,4');
+      svg.appendChild(vl80);
+
+      // Tracé des 3 courbes (Modèles A, B, C)
+      modelDefs.forEach((md, idx) => {
+        const pts = [];
+        for (let i = 0; i <= 90; i++) {
+          const d = (i / 90) * dMax;
+          pts.push({ x: sx(d), y: sy(similarityRigidPct(md.key, d)) });
+        }
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', buildSvgPath(pts));
+        path.setAttribute('stroke', md.color);
+        path.setAttribute('stroke-width', appState.modelKey === md.key ? '2.8' : '1.9');
+        path.setAttribute('fill', 'none');
+        svg.appendChild(path);
+
+        [0.40, 0.60, 0.80].forEach(dVal => {
+          const pct = similarityRigidPct(md.key, dVal);
+          const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          dot.setAttribute('cx', sx(dVal)); dot.setAttribute('cy', sy(pct));
+          dot.setAttribute('r', '4.5'); dot.setAttribute('fill', md.color);
+          dot.setAttribute('stroke', '#ffffff'); dot.setAttribute('stroke-width', '1.5');
+          const tip = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+          tip.textContent = `${md.label} (d = ${dVal.toFixed(2)} m) : ${pct.toFixed(1)} % du cas rigide`;
+          dot.appendChild(tip);
+          svg.appendChild(dot);
+
+          if (dVal === 0.80) {
+            const pTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            pTxt.setAttribute('x', sx(0.80) + 8);
+            pTxt.setAttribute('y', sy(pct) + (md.key === 'Modèle A' ? 4 : (md.key === 'Modèle C' ? 12 : -6)));
+            pTxt.setAttribute('font-size', '10.5'); pTxt.setAttribute('font-weight', '700');
+            pTxt.setAttribute('fill', md.color);
+            pTxt.textContent = `${pct.toFixed(1).replace('.', ',')} %`;
+            svg.appendChild(pTxt);
+          }
+        });
+
+        // Légende
+        const lx = margin.left + 14 + idx * 175;
+        const ly = 22;
+        const lLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        lLine.setAttribute('x1', lx); lLine.setAttribute('y1', ly);
+        lLine.setAttribute('x2', lx + 22); lLine.setAttribute('y2', ly);
+        lLine.setAttribute('stroke', md.color); lLine.setAttribute('stroke-width', '2.6');
+        svg.appendChild(lLine);
+        const lTxt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        lTxt.setAttribute('x', lx + 27); lTxt.setAttribute('y', ly + 4);
+        lTxt.setAttribute('font-size', '11'); lTxt.setAttribute('font-weight', '700');
+        lTxt.setAttribute('fill', '#1c1917'); lTxt.textContent = md.label;
+        svg.appendChild(lTxt);
+
+        // Recherche par dichotomie du point d_90 où la courbe coupe le seuil 90 %
+        let lo = 0.0, hi = dMax;
+        for (let k = 0; k < 24; k++) {
+          const mid = 0.5 * (lo + hi);
+          if (similarityRigidPct(md.key, mid) < 90.0) lo = mid;
+          else hi = mid;
+        }
+        const d90 = 0.5 * (lo + hi);
+        const ix = sx(d90), iy = sy(90.0);
+
+        // Petit point d'intersection sur la ligne 90 %
+        const iDot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        iDot.setAttribute('cx', ix); iDot.setAttribute('cy', iy);
+        iDot.setAttribute('r', '3.8'); iDot.setAttribute('fill', md.color);
+        iDot.setAttribute('stroke', '#ffffff'); iDot.setAttribute('stroke-width', '1.2');
+        svg.appendChild(iDot);
+
+        // Flèche grise fine vers la zone basse droite indiquant l'épaisseur d_90
+        const targetPos = [
+          { tx: sx(1.08), ty: sy(73.5) }, // Modèle A
+          { tx: sx(1.08), ty: sy(69.5) }, // Modèle B
+          { tx: sx(1.08), ty: sy(77.5) }  // Modèle C
+        ][idx];
+        const arr = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        arr.setAttribute('x1', ix); arr.setAttribute('y1', iy + 4);
+        arr.setAttribute('x2', targetPos.tx - 6); arr.setAttribute('y2', targetPos.ty - 3);
+        arr.setAttribute('stroke', '#78716c'); arr.setAttribute('stroke-width', '1.15');
+        svg.appendChild(arr);
+
+        // Pointe de flèche grise fine
+        const ang = Math.atan2((targetPos.ty - 3) - (iy + 4), (targetPos.tx - 6) - ix);
+        const headLen = 6;
+        const hx1 = (targetPos.tx - 6) - headLen * Math.cos(ang - 0.45);
+        const hy1 = (targetPos.ty - 3) - headLen * Math.sin(ang - 0.45);
+        const hx2 = (targetPos.tx - 6) - headLen * Math.cos(ang + 0.45);
+        const hy2 = (targetPos.ty - 3) - headLen * Math.sin(ang + 0.45);
+        const head = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+        head.setAttribute('points', `${hx1.toFixed(1)},${hy1.toFixed(1)} ${(targetPos.tx - 6).toFixed(1)},${(targetPos.ty - 3).toFixed(1)} ${hx2.toFixed(1)},${hy2.toFixed(1)}`);
+        head.setAttribute('fill', 'none'); head.setAttribute('stroke', '#78716c'); head.setAttribute('stroke-width', '1.15');
+        svg.appendChild(head);
+
+        const dLbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        dLbl.setAttribute('x', targetPos.tx); dLbl.setAttribute('y', targetPos.ty);
+        dLbl.setAttribute('font-size', '11'); dLbl.setAttribute('font-weight', '700');
+        dLbl.setAttribute('fill', md.color);
+        dLbl.textContent = `${md.label} : d = ${d90.toFixed(2).replace('.', ',')} m`;
+        svg.appendChild(dLbl);
+      });
+
+      // Axe X (d en m)
+      [0, 0.4, 0.6, 0.8, 1.0, 1.2, 1.5].forEach(d => {
+        const tx = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        tx.setAttribute('x', sx(d)); tx.setAttribute('y', margin.top + plotH + 20);
+        tx.setAttribute('text-anchor', 'middle'); tx.setAttribute('font-size', '11');
+        tx.setAttribute('fill', '#1c1917'); tx.textContent = `${d.toFixed(2).replace('.', ',')} m`;
+        svg.appendChild(tx);
+      });
+
+      const yLbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      yLbl.setAttribute('x', 18); yLbl.setAttribute('y', margin.top + plotH / 2);
+      yLbl.setAttribute('transform', `rotate(-90 18 ${margin.top + plotH / 2})`);
+      yLbl.setAttribute('text-anchor', 'middle'); yLbl.setAttribute('font-size', '12');
+      yLbl.setAttribute('font-weight', '700'); yLbl.setAttribute('fill', '#1c1917');
+      yLbl.textContent = 'Similarité au diaphragme rigide (%)';
+      svg.appendChild(yLbl);
+
+      const axis = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+      axis.setAttribute('points', `${margin.left},${margin.top} ${margin.left},${margin.top + plotH} ${margin.left + plotW},${margin.top + plotH}`);
+      axis.setAttribute('fill', 'none'); axis.setAttribute('stroke', '#57534e'); axis.setAttribute('stroke-width', '1.5');
+      svg.appendChild(axis);
+    }
+
+    function updateComputationAndViews() {
+      const pctRig = Math.round((1.0 - getAttenuationFactor(appState.thickness)) * 100);
+      const pill = document.getElementById('rigidPctPill');
+      const bar = document.getElementById('rigidGaugeBar');
+      if (pill) pill.textContent = `${pctRig} %`;
+      if (bar) bar.style.width = `${pctRig}%`;
+
+      if (appState.graphMode === 'shear') {
+        drawShearRuptureGraph();
+      } else if (appState.graphMode === 'convergence') {
+        drawRigidConvergenceGraph();
+      } else {
+        drawSettlementGraph();
+      }
+      renderShearTable();
+    }
+
+    /* =========================================================================
+       9. EXPORT HAUTE RÉSOLUTION PNG
+       ========================================================================= */
+    function exportGraphAsPng() {
+      const svg = document.getElementById('curveSvg');
+      const serializer = new XMLSerializer();
+      const svgStr = serializer.serializeToString(svg);
+
+      const canvas = document.getElementById('exportCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const pixelRatio = 2.0; // 300 DPI
+      canvas.width = 850 * pixelRatio;
+      canvas.height = 580 * pixelRatio;
+      ctx.scale(pixelRatio, pixelRatio);
+
+      const img = new Image();
+      const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+
+      img.onload = () => {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, 850, 580);
+        ctx.drawImage(img, 0, 0, 850, 580);
+        URL.revokeObjectURL(url);
+
+        const pngUrl = canvas.toDataURL('image/png');
+        const downloadLink = document.createElement('a');
+        downloadLink.href = pngUrl;
+        const dStr = appState.thickness <= 0 ? 'souple' : (appState.thickness >= 100 ? 'rigide' : `d${appState.thickness.toFixed(2)}m`);
+        downloadLink.download = `cuvette_tassement_${appState.modelKey.replace(/\s+/g, '_')}_${dStr}.png`;
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        document.body.removeChild(downloadLink);
+      };
+      img.src = url;
+    }
+  </script>
+</body>
+</html>

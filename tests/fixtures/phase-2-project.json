@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "name": "Étude existante phase 2",
+  "revision": 0,
+  "updatedAt": "",
+  "inputs": {
+    "siteClass": "S3",
+    "soilType": "custom",
+    "soil": {
+      "Es": "18",
+      "nu": "0.35",
+      "H": "20",
+      "gamma": "",
+      "c": "",
+      "phi": "",
+      "Su": "",
+      "Vs": "",
+      "N60": "",
+      "IP": "",
+      "w": ""
+    },
+    "concrete": {
+      "Eb": "32164",
+      "nub": "0.2",
+      "alpha": "1.5"
+    },
+    "raft": {
+      "geometryId": "raft-15x20-9",
+      "thickness": "0.8",
+      "rigid": false
+    },
+    "loading": {
+      "mode": "custom",
+      "uniformPressure": "30",
+      "axes": {
+        "A": "1000",
+        "B": "1000",
+        "C": "1000"
+      },
+      "loads": {
+        "A1": "1300",
+        "B1": "1000",
+        "C1": "750",
+        "A2": "1000",
+        "B2": "2000",
+        "C2": "1000",
+        "A3": "750",
+        "B3": "1000",
+        "C3": "750"
+      }
+    },
+    "reportReference": "Rapport conservé",
+    "origins": {
+      "Es": {
+        "label": "Saisie manuelle",
+        "details": "Rapport conservé"
+      }
+    }
+  },
+  "view": {
+    "modelKey": "Actuel",
+    "thickness": 0.6,
+    "placedCount": 3,
+    "activePointIndex": 0,
+    "manualTargetSelected": false,
+    "customPoints": [
+      {
+        "x": 0,
+        "y": 10,
+        "name": "Point 1"
+      },
+      {
+        "x": 5,
+        "y": 7,
+        "name": "Point 2"
+      },
+      {
+        "x": 15,
+        "y": 10,
+        "name": "Point 3"
+      }
+    ],
+    "showComparison": true,
+    "graphMode": "settlement",
+    "showShearEdges": true,
+    "zoomY": false
+  },
+  "calculation": null,
+  "ui": {
+    "sidebarCollapsed": false
+  }
+}

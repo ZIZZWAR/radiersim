@@ -1,0 +1,41 @@
+{
+  "source": "RPS 2000 version 2011, §9.1, tableau 9.1, p. imprimée 76 ; coefficients §5.2.3.2 tableau 5.2 p. 42.",
+  "note": "Le texte annonce six types, mais le tableau présente S1 à S5. Les critères ne sont pas un algorithme de classification automatique. Le tableau note Ns dans ses lignes sous une colonne N60. Les corrélations et l’épaisseur du profil doivent être examinées par le géotechnicien.",
+  "classes": [
+    {
+      "id": "S1",
+      "name": "Sol rocheux",
+      "criteria": "Rocher sain à moins de 3 m des fondations. Vs ≥ 760 m/s.",
+      "siteFactor": 1,
+      "factorConditions": "Tableau 5.2 : rocher toute profondeur ; sols fermes d’épaisseur < 30 m."
+    },
+    {
+      "id": "S2",
+      "name": "Sol ferme",
+      "criteria": "Rocher altéré, sols cohérents très raides, sols pulvérulents très denses, marnes ou argiles très consolidées. N60 ≥ 50 ; Su ≥ 100 kPa ; 360 ≤ Vs < 760 m/s.",
+      "siteFactor": 1.2,
+      "factorConditions": "Tableau 5.2 : sols fermes d’épaisseur ≥ 30 m ; sols meubles d’épaisseur < 30 m."
+    },
+    {
+      "id": "S3",
+      "name": "Sol meuble",
+      "criteria": "Sables et graviers moyennement compacts, argiles moyennement raides. 15 ≤ N60 < 50 ; 50 ≤ Su < 100 kPa ; 180 ≤ Vs < 360 m/s.",
+      "siteFactor": 1.4,
+      "factorConditions": "Tableau 5.2 : sols meubles d’épaisseur ≥ 15 m ; sols mous d’épaisseur < 10 m."
+    },
+    {
+      "id": "S4",
+      "name": "Sol mou",
+      "criteria": "Sols pulvérulents lâches : N60 < 15 ; Su < 50 kPa ; Vs < 180 m/s. Autre cas du tableau : couche de plus de 3 m, w > 40 %, IP > 20 ; Su < 25 kPa ; Vs < 150 m/s.",
+      "siteFactor": 1.8,
+      "factorConditions": "Tableau 5.2 : sols mous d’épaisseur ≥ 10 m."
+    },
+    {
+      "id": "S5",
+      "name": "Sol spécial",
+      "criteria": "Cas particuliers : argiles IP > 75 et épaisseur > 8 m ; argiles molles à moyennes d’épaisseur > 30 m ; sols liquéfiables ; sols susceptibles d’affaissement sismique ; sols fortement organiques sur plus de 3 m. Étude géotechnique spécifique nécessaire.",
+      "siteFactor": null,
+      "factorConditions": "Coefficient à établir par un spécialiste."
+    }
+  ]
+}
