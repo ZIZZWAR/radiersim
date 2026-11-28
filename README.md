@@ -7,8 +7,8 @@ Application web locale multipage de calcul préliminaire des tassements immédia
 Prérequis : **Node.js 22 ou ultérieur** (vérifié sous Node.js v24).
 
 ```sh
-git clone https://github.com/ZIZZWAR/radier-geotech.git
-cd radier-geotech
+git clone https://github.com/ZIZZWAR/radiersim.git
+cd radiersim
 npm start
 ```
 
